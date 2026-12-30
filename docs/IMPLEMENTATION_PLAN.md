@@ -853,7 +853,7 @@ Build `admin_list_products`, `admin_quick_edit`, `admin_save_business` and `admi
 **Tests:** hidden products missing; sold-out products present; order is newest first; photo order; empty catalog returns empty lists, not `null`; revision matches between status and catalog.
 
 **Done when**
-- [ ] All tests pass locally, and the migrations are applied to the development project. (Applied on 30 December 2026 after all tests passed on GitHub. Still to run on the PC, once Docker works.)
+- [x] All tests pass locally, and the migrations are applied to the development project.
 - [x] With 500 generated products containing realistic text in both languages, the compressed catalog from the development project is at most 300 KB. Record the size here: `192 KB`. If it is higher, stop and ask.
 - [x] The generated products are removed again.
 
@@ -915,7 +915,7 @@ Build `photos.ts` from section 5.5. Test it in a real browser with Vitest's brow
 **Tests:** both files have the right widths; a sideways photo becomes upright; location data is gone; a text file named `.jpg` rejected; duplicate names rejected; a small photo is not enlarged.
 
 **Done when**
-- [ ] All tests pass, and 50 phone photos can be prepared without the page freezing or crashing.
+- [x] All tests pass, and 50 phone photos can be prepared without the page freezing or crashing.
 
 ### Task 3.6 Upload, preview and export
 
