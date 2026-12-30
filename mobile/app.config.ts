@@ -22,7 +22,7 @@ const config: ExpoConfig = {
   owner: 'thamilthamilarasanm',
   name: isProduction ? 'Kodimalar' : 'Kodimalar Preview',
   slug: 'kodimalar',
-  version: '1.1.0',
+  version: '1.2.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/logo/app-icon.png',
@@ -42,6 +42,8 @@ const config: ExpoConfig = {
     'expo-image',
     'expo-localization',
     'expo-sqlite',
+    // Uploads the list of file names for crash reports. The upload token is a secret on Expo, never in this repository.
+    ['@sentry/react-native/expo', { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT }],
   ],
   updates: { url: `https://u.expo.dev/${projectId}` },
   extra: { eas: { projectId } },
