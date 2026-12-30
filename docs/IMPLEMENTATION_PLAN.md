@@ -853,9 +853,9 @@ Build `admin_list_products`, `admin_quick_edit`, `admin_save_business` and `admi
 **Tests:** hidden products missing; sold-out products present; order is newest first; photo order; empty catalog returns empty lists, not `null`; revision matches between status and catalog.
 
 **Done when**
-- [ ] All tests pass locally, and the migrations are applied to the development project.
-- [ ] With 500 generated products containing realistic text in both languages, the compressed catalog from the development project is at most 300 KB. Record the size here: `____ KB`. If it is higher, stop and ask.
-- [ ] The generated products are removed again.
+- [ ] All tests pass locally, and the migrations are applied to the development project. (Applied on 30 December 2026 after all tests passed on GitHub. Still to run on the PC, once Docker works.)
+- [x] With 500 generated products containing realistic text in both languages, the compressed catalog from the development project is at most 300 KB. Record the size here: `192 KB`. If it is higher, stop and ask.
+- [x] The generated products are removed again.
 
 > **Gate 2:** show the owner the catalog on the phone, the passing tests, and a refused request from a non-admin.
 
