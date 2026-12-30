@@ -1016,7 +1016,7 @@ refresh():                       -- if one is already running, return that one
 **Tests**, with a fake server and storage: first start online; first start offline; saved catalog with the same revision does not download again; new revision replaces it; **offline restarted twice in a row still has the catalog**; server error 500 keeps it; invalid response keeps it; damaged saved record is ignored; two simultaneous refreshes make one request.
 
 **Done when**
-- [ ] All tests pass.
+- [x] All tests pass.
 - [ ] On a real phone: load, turn on airplane mode, then close and reopen **twice**. The catalog, search and viewed photos still work.
 
 ### Task 4.4 Small functions
