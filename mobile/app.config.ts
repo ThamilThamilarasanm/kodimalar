@@ -10,6 +10,10 @@ if (isProduction) {
       `A production app must use our own https address, but EXPO_PUBLIC_API_URL is "${url}".`,
     );
   }
+  // The Play Store requires a privacy policy, and the About page links to it.
+  if (!process.env.EXPO_PUBLIC_PRIVACY_URL?.startsWith('https://')) {
+    throw new Error('A production app needs EXPO_PUBLIC_PRIVACY_URL, the https address of the privacy policy.');
+  }
 }
 
 const projectId = 'e5322f38-ce2d-4143-9930-988486e9de2f';
