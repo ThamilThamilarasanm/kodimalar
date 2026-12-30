@@ -30,6 +30,16 @@
 | Ask about availability | கிடைக்குமா என்று கேட்கவும் | |
 | This product is no longer in the shop. | இந்தத் தயாரிப்பு இப்போது கடையில் இல்லை. | |
 | Back to the shop | கடைக்குத் திரும்பவும் | |
+| Size | அளவு | |
+| Colour | நிறம் | |
+| Choose a size | அளவைத் தேர்வு செய்யவும் | |
+| Choose a colour | நிறத்தைத் தேர்வு செய்யவும் | |
+| Description | விவரம் | |
+| Fabric | துணி வகை | |
+| Care | பராமரிப்பு | |
+| MRP | அதிகபட்ச சில்லறை விலை | |
+| Photo {number} of {total} | படம் {number} / {total} | |
+| Price and availability will be confirmed on WhatsApp. | விலையும் இருப்பும் வாட்ஸ்அப்பில் உறுதி செய்யப்படும். | |
 
 ## Categories
 
