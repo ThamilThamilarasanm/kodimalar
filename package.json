@@ -3,11 +3,15 @@
   "private": true,
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1",
     "supabase": "^3.8.0",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "check:api": "node --env-file=.env scripts/check-api.ts",
+    "test:db": "vitest run",
     "typecheck": "tsc"
   },
   "type": "module"
