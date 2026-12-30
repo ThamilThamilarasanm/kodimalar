@@ -33,7 +33,8 @@ test('an admin sets up the second step, then changes a product', async ({ page }
   adminSecret = await setUpApp(page);
 
   await saree(page).getByRole('button', { name: 'Mark sold out' }).click();
-  await expect(saree(page).getByRole('status')).toHaveText('Marked sold out.');
+  await expect(saree(page).getByRole('status')).toHaveText(/ is now sold out\.$/);
+  await expect(saree(page)).toContainText('Status: Sold out');
   expect((await publicProduct('SAR-001'))?.available).toBe(false);
 
   await saree(page).getByRole('button', { name: 'Change price' }).click();
@@ -43,7 +44,7 @@ test('an admin sets up the second step, then changes a product', async ({ page }
   await expect(saree(page).getByRole('alert')).toContainText('higher than the MRP');
   await price.fill('1299');
   await price.press('Enter');
-  await expect(saree(page).getByRole('status')).toHaveText('Price changed to ₹1,299.');
+  await expect(saree(page).getByRole('status')).toHaveText(/: price changed to ₹1,299\.$/);
   expect((await publicProduct('SAR-001'))?.price).toBe(1299);
 
   // Someone else changes it; this page must notice, show the new values and not overwrite them.
@@ -53,7 +54,7 @@ test('an admin sets up the second step, then changes a product', async ({ page }
   await expect(saree(page)).toContainText('₹1,399');
   expect((await publicProduct('SAR-001'))?.available).toBe(false);
   await saree(page).getByRole('button', { name: 'Mark available' }).click();
-  await expect(saree(page).getByRole('status')).toHaveText('Marked available.');
+  await expect(saree(page).getByRole('status')).toHaveText(/ is now available\.$/);
 
   await page.reload(); // the session survives a reload
   await expect(saree(page)).toBeVisible();

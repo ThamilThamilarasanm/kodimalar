@@ -951,7 +951,7 @@ Build `photos.ts` from section 5.5. Test it in a real browser with Vitest's brow
 **Done when**
 - [x] The catalog contains 17 products, because one is hidden, and every photo has a source entry.
 
-> **Gate 3:** a business user, not the developer, uploads a changed CSV and marks an item sold out using only the instructions on screen. Fix the places where they hesitate.
+> **Gate 3:** a business user, not the developer, uploads a changed CSV and marks an item sold out using only the instructions on screen. Fix the places where they hesitate. Approved by the owner on 30 December 2026, after uploading the sample catalog and marking two products sold out and available again. The file boxes, the publish step and the status label were unclear and have been fixed.
 
 ---
 
