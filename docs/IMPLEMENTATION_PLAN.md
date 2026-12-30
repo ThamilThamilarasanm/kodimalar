@@ -677,9 +677,9 @@ The goal is to prove the riskiest connections early: an installed app on mobile 
 6. Add one test product using the SQL editor.
 
 **Done when**
-- [ ] Calling `get_catalog` with the publishable key returns the product and six categories with readable Tamil.
-- [ ] Reading `products` directly with the same key is refused.
-- [ ] Supabase's security advisor shows no unexplained warnings.
+- [x] Calling `get_catalog` with the publishable key returns the product and six categories with readable Tamil.
+- [x] Reading `products` directly with the same key is refused.
+- [x] Supabase's security advisor shows no unexplained warnings.
 
 ### Task 1.2 API check
 
@@ -692,7 +692,7 @@ Create `scripts/check-api.ts`. It reads the address and publishable key from set
 It prints one line per check and fails if any is wrong. Use it after every database release.
 
 **Done when**
-- [ ] It passes against `kodimalar-dev`, and fails when given a wrong address.
+- [x] It passes against `kodimalar-dev`, and fails when given a wrong address.
 
 ### Task 1.3 App project
 
@@ -717,7 +717,7 @@ It prints one line per check and fails if any is wrong. Use it after every datab
 
 **Done when**
 - [ ] The screen shows the product in Expo Go, and WhatsApp opens with the message.
-- [ ] `npx tsc --noEmit` and `npx expo-doctor` report no problems.
+- [x] `npx tsc --noEmit` and `npx expo-doctor` report no problems.
 
 ### Task 1.4 Installed app on mobile data
 
@@ -766,10 +766,10 @@ It prints one line per check and fails if any is wrong. Use it after every datab
    ```
 
 **Done when**
-- [ ] The installed app loads the product with Wi-Fi **off** and opens WhatsApp.
+- [x] The installed app loads the product with Wi-Fi **off** and opens WhatsApp.
 - [ ] It also loads using a second mobile provider, for example both Jio and Airtel.
-- [ ] The changed word appears without installing a new APK.
-- [ ] A deliberate production configuration with the test address fails.
+- [x] The changed word appears without installing a new APK.
+- [x] A deliberate production configuration with the test address fails.
 
 ### Task 1.5 Automated checks
 
@@ -786,7 +786,7 @@ Run the jobs in parallel. Add a check that fails if a Supabase secret key (`sb_s
 **Done when**
 - [x] A pull request with a deliberate type error shows as failed.
 
-> **Gate 1:** the owner opens the installed preview app on mobile data and sees a product from Supabase.
+> **Gate 1:** the owner opens the installed preview app on mobile data and sees a product from Supabase. Approved by the owner on 30 December 2026. The second mobile provider is still to be tried.
 
 ---
 
