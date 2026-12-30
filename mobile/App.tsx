@@ -1,13 +1,27 @@
 // Thin first version (task 1.3): proves that the phone can reach the catalog and WhatsApp.
 // The real screens replace this in Phase 4.
+import * as Application from 'expo-application';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { getCatalog } from './src/api/client';
 import type { Catalog, Product } from './src/api/types';
+import { AppText } from './src/components/AppText';
+import { TextStylesScreen } from './src/screens/TextStylesScreen';
+import { color, fontFiles, radius, size, space } from './src/theme';
+
+void SplashScreen.preventAutoHideAsync();
+
+// The test page for text is never shown to customers.
+const isPreview = Application.applicationId !== 'com.kodimalar.app';
 
 export default function App() {
+  const [fontsLoaded, fontError] = useFonts(fontFiles);
+  const ready = fontsLoaded || fontError !== null; // without our fonts, the phone's own are used
+  const [showTextStyles, setShowTextStyles] = useState(false);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -24,6 +38,10 @@ export default function App() {
     void load();
   }, [load]);
 
+  useEffect(() => {
+    if (ready) SplashScreen.hide();
+  }, [ready]);
+
   const order = async (product: Product) => {
     if (!catalog) return;
     const { whatsappNumber, phoneNumber } = catalog.business;
@@ -37,23 +55,31 @@ export default function App() {
     }
   };
 
+  if (!ready) return null;
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <StatusBar style="dark" />
-      <Text style={styles.title}>Kodimalar</Text>
-      <Text style={styles.text}>Grace in every thread</Text>
+      <AppText variant="display" tone="primary">Kodimalar</AppText>
+      <AppText>Grace in every thread</AppText>
+      {isPreview && (
+        <Button
+          label={showTextStyles ? 'Hide text styles' : 'Show text styles (test)'}
+          onPress={() => setShowTextStyles((shown) => !shown)}
+        />
+      )}
+      {showTextStyles && <TextStylesScreen />}
       {!catalog && !error && <ActivityIndicator size="large" accessibilityLabel="Loading" />}
       {error && (
         <View style={styles.block}>
-          <Text style={styles.text}>{error}</Text>
+          <AppText tone="error">{error}</AppText>
           <Button label="Try again" onPress={load} />
         </View>
       )}
       {catalog?.products.map((product) => (
         <View key={product.code} style={styles.block}>
-          <Text style={styles.text}>{product.name.en}</Text>
-          <Text style={styles.text}>{product.name.ta}</Text>
-          <Text style={styles.text}>₹{product.price}</Text>
+          <AppText variant="label">{product.name.en}</AppText>
+          {product.name.ta && <AppText>{product.name.ta}</AppText>}
+          <AppText variant="price" tone="primary">₹{product.price}</AppText>
           <Button label="Order via WhatsApp" onPress={() => order(product)} />
         </View>
       ))}
@@ -64,22 +90,19 @@ export default function App() {
 function Button({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={styles.button}>
-      <Text style={styles.buttonText}>{label}</Text>
+      <AppText variant="label" tone="onPrimary">{label}</AppText>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flexGrow: 1, padding: 24, paddingTop: 72, gap: 24, backgroundColor: '#FBF8F3' },
-  title: { fontSize: 28, color: '#7A1E3A' },
-  block: { gap: 8 },
-  text: { fontSize: 16, lineHeight: 26, color: '#2B1B20' },
+  page: { flexGrow: 1, padding: space.md, paddingTop: 72, gap: space.lg, backgroundColor: color.background },
+  block: { gap: space.xs },
   button: {
-    minHeight: 52,
-    borderRadius: 10,
+    minHeight: size.button,
+    borderRadius: radius.control,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#7A1E3A',
+    backgroundColor: color.primary,
   },
-  buttonText: { fontSize: 16, color: '#FFFFFF' },
 });
