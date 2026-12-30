@@ -52,6 +52,41 @@ jobs:
         run: |
           key=$(npx supabase status -o env | sed -n 's/^PUBLISHABLE_KEY="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p')
           API_URL=http://127.0.0.1:54321 API_KEY="$key" node scripts/check-api.ts
+      - name: Use the admin page in a real browser
+        working-directory: admin
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+          status=$(cd .. && npx supabase status -o env)
+          setting() { echo "$status" | grep "^$1=" | cut -d= -f2- | tr -d '"'; }
+          export VITE_API_URL=http://127.0.0.1:54321 VITE_API_KEY="$(setting PUBLISHABLE_KEY)" LOCAL_SECRET_KEY="$(setting SECRET_KEY)"
+          npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admin-screenshots
+          path: admin/test-results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  admin:
+    name: Admin page
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
 
   app:
     name: App
