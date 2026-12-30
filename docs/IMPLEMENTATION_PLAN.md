@@ -885,7 +885,7 @@ Build `admin_list_products`, `admin_quick_edit`, `admin_save_business` and `admi
 4. Translate database codes such as `CATALOG_CHANGED` into plain sentences in one file.
 
 **Done when**
-- [ ] Pages work at 360 px and 1280 px wide, and by keyboard alone with visible focus.
+- [ ] Pages work at 360 px and 1280 px wide, and by keyboard alone with visible focus. (Widths are tested; the keyboard still needs a person.)
 
 ### Task 3.3 Products and quick edit
 
@@ -939,7 +939,7 @@ Build `photos.ts` from section 5.5. Test it in a real browser with Vitest's brow
 
 **Done when**
 - [ ] Changed opening hours appear in the app after a refresh.
-- [ ] An unknown placeholder such as `{prise}` is rejected with a helpful message.
+- [x] An unknown placeholder such as `{prise}` is rejected with a helpful message.
 
 ### Task 3.8 Sample data
 

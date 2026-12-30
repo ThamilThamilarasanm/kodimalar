@@ -20,7 +20,7 @@ code { overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
 
 label { display: grid; gap: var(--space-xxs); font-weight: 600; }
-input, select {
+input, select, textarea {
   min-height: var(--size-touch-min); width: 100%; padding: 0 var(--space-sm);
   border: 1px solid var(--color-text-muted); border-radius: var(--radius-control);
   background: var(--color-surface); color: inherit; font: inherit; font-weight: 400;
@@ -39,6 +39,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 .message.error { color: var(--color-error); }
 .message.success { color: var(--color-success); }
 .empty { display: none; }
+.notice { max-width: calc(1120px - 2 * var(--space-md)); margin: var(--space-md) auto 0; width: calc(100% - 2 * var(--space-md)); }
 
 .sign-in {
   display: grid; gap: var(--space-md); max-width: 400px; margin: 0 auto;
@@ -81,6 +82,12 @@ table { width: 100%; border-collapse: collapse; background: var(--color-surface)
 th, td { padding: var(--space-xs); border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }
 td { overflow-wrap: anywhere; }
 td:nth-child(2) { overflow-wrap: normal; }
+
+textarea { padding: var(--space-xs) var(--space-sm); resize: vertical; field-sizing: content; }
+fieldset { display: grid; gap: var(--space-md); margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0 0 var(--space-xs); font-size: 1.125rem; font-weight: 700; }
+[aria-invalid='true'] { border-color: var(--color-error); }
+.field-error { color: var(--color-error); }
 
 .filters { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-sm); }
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-sm); }
