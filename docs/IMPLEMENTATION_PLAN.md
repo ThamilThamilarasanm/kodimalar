@@ -468,7 +468,7 @@ The user can select many photos directly; no ZIP file is needed.
 1. Decode using `new TextDecoder('utf-8', { fatal: true })`. It removes the byte order mark and throws if the file is not UTF-8.
 2. Parse with `papaparse`. Trim and lower-case the headers. Treat any parsing error as an error for the user.
 3. A cell can contain line breaks, so do not count file lines. Report the spreadsheet row: the header is row 1, and the first product is row 2. Keep blank rows while parsing so later numbers stay correct, then skip them.
-4. A missing required column is an error. An unknown column is a warning. Duplicate headers are an error; check the header row yourself, because the parser may rename duplicates.
+4. A missing column is an error, even one whose cells may be empty, because it would silently erase that detail on every product. Only `row_version` may be absent. An unknown column is a warning. Duplicate headers are an error; check the header row yourself, because the parser may rename duplicates.
 5. Apply `restoreCell` (section 5.8), trim, convert to Unicode NFC form, and turn empty cells into `null`.
 
 ### 5.4 Row rules
@@ -906,7 +906,7 @@ Build `csv.ts` and `rowSchema.ts` from sections 5.3 and 5.4 as plain functions. 
 **Tests:** at least one passing and one failing case for **every** rule in the 5.4 table, plus: with and without a byte order mark; UTF-16 rejected; quoted cells with commas and line breaks, and blank rows, with later row numbers still correct; several errors reported together; `protectCell` then `restoreCell` returns the original for `=1+1`, `-5`, `'=x` and normal text.
 
 **Done when**
-- [ ] All tests pass, and every message says how to fix the problem.
+- [x] All tests pass, and every message says how to fix the problem.
 
 ### Task 3.5 Photo preparation
 
