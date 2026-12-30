@@ -7,9 +7,11 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { CatalogProvider } from './src/catalog/CatalogProvider';
 import { LanguageProvider } from './src/i18n/LanguageProvider';
 import { Navigation } from './src/navigation/Navigation';
+import { startCrashReports } from './src/crash/crashReports';
 import { fontFiles } from './src/theme';
 import { UpdateGate } from './src/update/UpdateGate';
 
+startCrashReports();
 void SplashScreen.preventAutoHideAsync();
 
 export default function App() {
