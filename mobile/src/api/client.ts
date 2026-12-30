@@ -26,6 +26,9 @@ function settings() {
   return { url, key };
 }
 
+/** The address of a photo file named in the catalog. */
+export const photoUrl = (name: string): string => `${settings().url}/storage/v1/object/public/photos/${name}`;
+
 async function getJson(path: string): Promise<unknown> {
   const { url, key } = settings();
   const controller = new AbortController();

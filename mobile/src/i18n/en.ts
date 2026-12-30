@@ -8,6 +8,20 @@ export const en = {
   tryAgain: 'Try again',
   orderOnWhatsApp: 'Order on WhatsApp',
   whatsAppFailed: 'WhatsApp could not be opened. Please call {phone}.',
+  shop: 'Shop',
+  about: 'About us',
+  product: 'Product',
+  all: 'All',
+  search: 'Search by name or code',
+  clearSearch: 'Clear search',
+  noResults: 'No products match your search.',
+  emptyCategory: 'There is nothing in this category right now.',
+  showAll: 'Show all products',
+  emptyCatalog: 'New products are coming soon.',
+  soldOut: 'Sold out',
+  askAvailability: 'Ask about availability',
+  productGone: 'This product is no longer in the shop.',
+  back: 'Back to the shop',
 };
 
 export type Words = Record<keyof typeof en, string>;

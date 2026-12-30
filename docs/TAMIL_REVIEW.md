@@ -16,6 +16,20 @@
 | Try again | மீண்டும் முயற்சிக்கவும் | |
 | Order on WhatsApp | வாட்ஸ்அப்பில் ஆர்டர் செய்யவும் | |
 | WhatsApp could not be opened. Please call {phone}. | வாட்ஸ்அப்பைத் திறக்க முடியவில்லை. {phone} என்ற எண்ணை அழைக்கவும். | |
+| Shop | கடை | |
+| About us | எங்களைப் பற்றி | |
+| Product | தயாரிப்பு | |
+| All | அனைத்தும் | |
+| Search by name or code | பெயர் அல்லது குறியீட்டால் தேடவும் | |
+| Clear search | தேடலை அழிக்கவும் | |
+| No products match your search. | உங்கள் தேடலுக்கு ஏற்ற தயாரிப்புகள் இல்லை. | |
+| There is nothing in this category right now. | இந்த வகையில் இப்போது எதுவும் இல்லை. | |
+| Show all products | அனைத்து தயாரிப்புகளையும் காட்டவும் | |
+| New products are coming soon. | புதிய தயாரிப்புகள் விரைவில் வரும். | |
+| Sold out | விற்றுவிட்டது | |
+| Ask about availability | கிடைக்குமா என்று கேட்கவும் | |
+| This product is no longer in the shop. | இந்தத் தயாரிப்பு இப்போது கடையில் இல்லை. | |
+| Back to the shop | கடைக்குத் திரும்பவும் | |
 
 ## Categories
 
