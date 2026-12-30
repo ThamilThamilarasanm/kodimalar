@@ -1056,7 +1056,7 @@ If a link cannot be opened, show a message containing the phone number.
 **Tests:** prices 999, 1499, 125000 and 10000000; messages with size and colour, one of them, and neither; names containing `&`, `$&`, `{price}`, emoji and Tamil, which must appear exactly as written; template with Windows line endings.
 
 **Done when**
-- [ ] All tests pass.
+- [x] All tests pass.
 
 ### Task 4.5 Navigation
 
