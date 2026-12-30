@@ -94,9 +94,12 @@ export function UploadPage() {
     <>
       <h1>Upload</h1>
       <ol className="steps">
-        <li>Download the current catalog and open it in Excel or Google Sheets.</li>
-        <li>Change or add rows. Products you leave out stay as they are.</li>
-        <li>Save it as “CSV UTF-8” and upload it here the same day.</li>
+        <li>
+          Prepare your catalog file. If you do not have one ready, download the current catalog, change or add
+          rows in Excel or Google Sheets, and save it as “CSV UTF-8” the same day. Products you leave out stay as they are.
+        </li>
+        <li>Choose that file in the first box, and any new photos in the second box.</li>
+        <li>Press Check files, read the changes, then press Publish. Nothing is live until you publish.</li>
       </ol>
       <div className="row">
         <button className="secondary" disabled={busy} onClick={() => void exportCatalog()}>
@@ -125,10 +128,17 @@ export function UploadPage() {
             onChange={(event) => { const files = [...(event.target.files ?? [])]; choose(() => setPhotos(files)); }}
           />
         </label>
+        <p className="muted">
+          Open the folder with your photos and select them all together (Ctrl + A). Choosing again replaces the earlier choice.
+        </p>
         {state.name !== 'preview' && (
           <button className="primary" disabled={busy || !csv}>Check files</button>
         )}
-        <p className="muted">Checking changes nothing. You will see every change before it is published.</p>
+        <p className="muted">
+          {csv
+            ? 'Checking changes nothing. You will see every change before it is published.'
+            : 'Choose a catalog file first. Then you can check it.'}
+        </p>
       </form>
 
       <p role="status" className={busy ? 'message' : 'empty'}>{progress}</p>
@@ -182,6 +192,9 @@ function PreviewSection({ plan, issues, busy, onPublish }: {
           ? 'Everything in this file is already in the catalog. There is nothing to publish.'
           : `Ready: ${count(added.length, 'new product')}, ${count(changed.length, 'changed product')}, ${withStatus('unchanged').length} unchanged.`}
       </h2>
+      {total > 0 && (
+        <p className="message"><strong>Not published yet.</strong> Read the changes, then press Publish at the bottom.</p>
+      )}
       {toConfirm.length > 0 && (
         <div className="message error">
           <h3>Please check before publishing</h3>

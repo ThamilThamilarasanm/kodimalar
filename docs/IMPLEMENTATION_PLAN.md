@@ -949,7 +949,7 @@ Build `photos.ts` from section 5.5. Test it in a real browser with Vitest's brow
 4. Upload everything through the development admin page.
 
 **Done when**
-- [ ] The catalog contains 17 products, because one is hidden, and every photo has a source entry.
+- [x] The catalog contains 17 products, because one is hidden, and every photo has a source entry.
 
 > **Gate 3:** a business user, not the developer, uploads a changed CSV and marks an item sold out using only the instructions on screen. Fix the places where they hesitate.
 

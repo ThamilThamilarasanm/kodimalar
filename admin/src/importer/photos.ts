@@ -25,10 +25,11 @@ export function choosePhotos(files: File[], mentioned: ReadonlySet<string>) {
     add('error', `You selected ${files.length} photos; the limit is ${maxFiles}. Upload the products in smaller groups.`);
     return { chosen, issues };
   }
+  const unused: string[] = [];
   for (const file of files) {
     const name = file.name.toLowerCase();
     if (!mentioned.has(name)) {
-      add('warning', `${file.name} is not used by any product in the file, so it will not be uploaded.`);
+      unused.push(file.name);
     } else if (chosen.has(name)) {
       add('error', `Two selected photos are called ${name}. Rename one of them, and use the new name in the file.`);
     } else if (file.size > maxFileBytes) {
@@ -36,6 +37,11 @@ export function choosePhotos(files: File[], mentioned: ReadonlySet<string>) {
     } else {
       chosen.set(name, file);
     }
+  }
+  if (unused.length > 3) { // most likely the wrong CSV file, so ask once instead of listing every photo
+    add('warning', `${unused.length} of the ${files.length} selected photos are not used by any product in this file, so they will not be uploaded. Did you choose the right CSV file?`);
+  } else {
+    for (const name of unused) add('warning', `${name} is not used by any product in the file, so it will not be uploaded.`);
   }
   return { chosen, issues };
 }

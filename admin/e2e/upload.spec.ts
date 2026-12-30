@@ -44,10 +44,20 @@ test('a file with three errors lists all three and changes nothing', async ({ pa
   expect(await publicProduct('SAR-901')).toBeUndefined();
 });
 
+test('the wrong file with many photos asks about the file', async ({ page }) => {
+  await expect(page.getByText('Choose a catalog file first')).toBeVisible();
+  const photos = await Promise.all(['a', 'b', 'c', 'd'].map((name) => photo(`${name}.png`)));
+  await check(page, csv(row('SAR-901', '1499', '')), photos);
+  await expect(page.getByRole('row').nth(1)).toContainText('This product has no photo');
+  await expect(page.getByText('Did you choose the right CSV file?')).toHaveCount(1);
+  await expectToFit(page, 'upload-wrong-file');
+});
+
 test('new products and photos are published once, even with a double click', async ({ page }) => {
   await check(page, csv(row('SAR-901', '1499'), row('SAR-902', '999')), [await photo()]);
   await expect(page.getByRole('heading', { name: /Ready: 2 new products/ })).toBeVisible();
   expect(await publicProduct('SAR-901')).toBeUndefined();
+  await expect(page.getByText('Not published yet.')).toBeVisible();
   await expect(publish(page)).toHaveText('Publish 2 changes');
   await publish(page).dblclick();
   await expect(published(page)).toContainText('2 new products and 0 changed');

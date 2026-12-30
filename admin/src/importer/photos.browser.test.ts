@@ -90,6 +90,10 @@ test('pairs files with the names in the CSV', () => {
   expect(issues.map((issue) => issue.level)).toEqual(['error', 'warning']);
   expect(issues[0].message).toMatch(/Two selected photos/);
 
+  // Many unused photos usually mean the wrong CSV file: one question, not a long list.
+  const wrongCsv = choosePhotos(['c', 'd', 'e', 'f'].map((n) => file(`${n}.jpg`)), mentioned).issues;
+  expect(wrongCsv).toHaveLength(1);
+  expect(wrongCsv[0]).toMatchObject({ level: 'warning', message: expect.stringMatching(/^4 of the 4 .*right CSV file\?$/) });
   const many = Array.from({ length: 201 }, (_, i) => file(`${i}.jpg`));
   expect(choosePhotos(many, mentioned).issues).toMatchObject([{ level: 'error' }]);
   const big = new File([new Uint8Array(20 * 1024 * 1024 + 1)], 'b.jpg');

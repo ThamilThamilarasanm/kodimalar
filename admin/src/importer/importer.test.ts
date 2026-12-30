@@ -67,7 +67,7 @@ describe('row rules', () => {
     ['mrp', '999', /MRP 999 is lower than the price 1499/], ['mrp', 'abc', /whole number/],
     ['sizes', 'S|s', /twice/], ['sizes', manyValues(21), /at most 20/], ['colours', 'Red|Red', /twice/],
     ['fabric', long(201), /200/], ['care', long(501), /500/],
-    ['images', '', /1 to 8/], ['images', 'my photo.jpg', /Rename/], ['images', 'sar-001-1.gif', /Rename/],
+    ['images', '', /has no photo/], ['images', 'my photo.jpg', /Rename/], ['images', 'sar-001-1.gif', /Rename/],
     ['images', 'sar-009.jpg', /was not selected/], ['images', 'sar-001-1.jpg|SAR-001-1.jpg', /twice/],
     ['available', '', /yes or no/], ['active', 'maybe', /yes or no/],
     ['row_version', '1.5', /as it was exported/],
