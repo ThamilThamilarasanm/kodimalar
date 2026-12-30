@@ -9,6 +9,8 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, V
 import type { Product } from './src/api/types';
 import { CatalogProvider, useCatalog } from './src/catalog/CatalogProvider';
 import { AppText } from './src/components/AppText';
+import { LanguageSwitch } from './src/components/LanguageSwitch';
+import { LanguageProvider, useLanguage } from './src/i18n/LanguageProvider';
 import { TextStylesScreen } from './src/screens/TextStylesScreen';
 import { color, fontFiles, radius, size, space } from './src/theme';
 import { openWhatsApp } from './src/utils/contact';
@@ -28,22 +30,26 @@ export default function App() {
     if (ready) SplashScreen.hide();
   }, [ready]);
 
-  return <CatalogProvider>{ready && <ProductList />}</CatalogProvider>;
+  return (
+    <LanguageProvider>
+      <CatalogProvider>{ready && <ProductList />}</CatalogProvider>
+    </LanguageProvider>
+  );
 }
 
 function ProductList() {
   const { catalog, phase, refreshing, offline, refresh } = useCatalog();
+  const { words, local } = useLanguage();
   const [showTextStyles, setShowTextStyles] = useState(false);
-  const [contactError, setContactError] = useState('');
+  const [contactFailed, setContactFailed] = useState(false);
 
   const order = async (product: Product) => {
     if (!catalog) return;
-    const { whatsappNumber, phoneNumber, orderTemplate } = catalog.business;
-    const message = buildOrderMessage(orderTemplate.en, {
-      name: product.name.en, code: product.code, price: formatPrice(product.price),
+    const { whatsappNumber, orderTemplate } = catalog.business;
+    const message = buildOrderMessage(local(orderTemplate), {
+      name: local(product.name), code: product.code, price: formatPrice(product.price),
     });
-    const opened = await openWhatsApp(whatsappNumber, message);
-    setContactError(opened ? '' : `Could not open WhatsApp. Please call ${phoneNumber}.`);
+    setContactFailed(!(await openWhatsApp(whatsappNumber, message)));
   };
 
   return (
@@ -53,8 +59,11 @@ function ProductList() {
       refreshControl={<RefreshControl refreshing={refreshing && catalog !== null} onRefresh={() => void refresh()} />}
     >
       <StatusBar style="dark" />
-      <AppText variant="display" tone="primary">Kodimalar</AppText>
-      <AppText>Grace in every thread</AppText>
+      <View style={styles.header}>
+        <AppText variant="display" tone="primary" style={styles.brand}>{words.brand}</AppText>
+        <LanguageSwitch />
+      </View>
+      <AppText>{words.tagline}</AppText>
       {isPreview && (
         <Button
           label={showTextStyles ? 'Hide text styles' : 'Show text styles (test)'}
@@ -63,24 +72,27 @@ function ProductList() {
       )}
       {showTextStyles && <TextStylesScreen />}
       {offline && catalog && (
-        <AppText accessibilityRole="alert">You are offline. Showing the saved catalog.</AppText>
+        <AppText accessibilityRole="alert">{words.offlineNotice}</AppText>
       )}
-      {contactError !== '' && <AppText tone="error" accessibilityRole="alert">{contactError}</AppText>}
+      {contactFailed && catalog && (
+        <AppText tone="error" accessibilityRole="alert">
+          {words.whatsAppFailed.replace('{phone}', catalog.business.phoneNumber)}
+        </AppText>
+      )}
       {!catalog && (phase === 'starting' || refreshing) && (
-        <ActivityIndicator size="large" color={color.primary} accessibilityLabel="Loading" />
+        <ActivityIndicator size="large" color={color.primary} accessibilityLabel={words.loading} />
       )}
       {phase === 'unavailable' && !refreshing && (
         <View style={styles.block}>
-          <AppText>The catalog could not be loaded. Check your internet connection.</AppText>
-          <Button label="Try again" onPress={() => void refresh()} />
+          <AppText>{words.unavailable}</AppText>
+          <Button label={words.tryAgain} onPress={() => void refresh()} />
         </View>
       )}
       {catalog?.products.map((product) => (
         <View key={product.code} style={styles.block}>
-          <AppText variant="label">{product.name.en}</AppText>
-          {product.name.ta && <AppText>{product.name.ta}</AppText>}
+          <AppText variant="label">{local(product.name)}</AppText>
           <AppText variant="price" tone="primary">{formatPrice(product.price)}</AppText>
-          <Button label="Order via WhatsApp" onPress={() => void order(product)} />
+          <Button label={words.orderOnWhatsApp} onPress={() => void order(product)} />
         </View>
       ))}
     </ScrollView>
@@ -97,6 +109,8 @@ function Button({ label, onPress }: { label: string; onPress: () => void }) {
 
 const styles = StyleSheet.create({
   page: { flexGrow: 1, padding: space.md, paddingTop: 72, gap: space.lg },
+  header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
+  brand: { flexGrow: 1 },
   block: { gap: space.xs },
   button: {
     minHeight: size.button,
