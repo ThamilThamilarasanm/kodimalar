@@ -50,6 +50,9 @@ test('business details are checked, keep what was typed, and reach the app', asy
   await expect(page.getByLabel('WhatsApp number for orders')).toBeFocused();
   await expect(page.getByLabel('Opening hours (English)')).toHaveValue('9 am to 5 pm');
   await expectToFit(page, 'business');
+  const cutOff = await page.locator('textarea').evaluateAll((boxes) =>
+    boxes.filter((box) => box.scrollHeight > box.clientHeight + 1).map((box) => box.id));
+  expect(cutOff).toEqual([]);
   expect(await publicBusiness()).toEqual(before);
 
   await page.getByLabel('WhatsApp number for orders').fill('+91 98765 43210');

@@ -83,7 +83,7 @@ th, td { padding: var(--space-xs); border-bottom: 1px solid var(--color-line); t
 td { overflow-wrap: anywhere; }
 td:nth-child(2) { overflow-wrap: normal; }
 
-textarea { padding: var(--space-xs) var(--space-sm); resize: vertical; }
+textarea { padding: var(--space-xs) var(--space-sm); resize: vertical; field-sizing: content; }
 fieldset { display: grid; gap: var(--space-md); margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0 0 var(--space-xs); font-size: 1.125rem; font-weight: 700; }
 [aria-invalid='true'] { border-color: var(--color-error); }
