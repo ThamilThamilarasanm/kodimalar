@@ -18,7 +18,7 @@ const config: ExpoConfig = {
   owner: 'thamilthamilarasanm',
   name: isProduction ? 'Kodimalar' : 'Kodimalar Preview',
   slug: 'kodimalar',
-  version: '1.0.0',
+  version: '1.1.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/logo/app-icon.png',
@@ -32,6 +32,13 @@ const config: ExpoConfig = {
   },
   // An update reaches only apps with the same version. Increase "version" for native changes.
   runtimeVersion: { policy: 'appVersion' },
+  plugins: [
+    ['expo-splash-screen', { image: './assets/logo/splash-mark.png', imageWidth: 200, backgroundColor: '#FBF8F3' }],
+    'expo-font',
+    'expo-image',
+    'expo-localization',
+    'expo-sqlite',
+  ],
   updates: { url: `https://u.expo.dev/${projectId}` },
   extra: { eas: { projectId } },
 };
