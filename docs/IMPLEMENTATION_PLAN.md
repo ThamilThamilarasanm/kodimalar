@@ -874,8 +874,8 @@ Build `admin_list_products`, `admin_quick_edit`, `admin_save_business` and `admi
 7. Prepare these headers for the live web host: a content security policy that allows only the page itself and the API address (plus `blob:` for photo previews), `X-Frame-Options: DENY`, `Referrer-Policy: same-origin` and `X-Robots-Tag: noindex`.
 
 **Done when**
-- [ ] A user without the second step, and a user not in `admin_users`, can see and change nothing.
-- [ ] Changing the address setting is enough to move the page to another server.
+- [x] A user without the second step, and a user not in `admin_users`, can see and change nothing.
+- [x] Changing the address setting is enough to move the page to another server.
 
 ### Task 3.2 Layout
 
