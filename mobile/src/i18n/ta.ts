@@ -34,4 +34,13 @@ export const ta: Words = {
   mrp: 'அதிகபட்ச சில்லறை விலை',
   photoPosition: 'படம் {number} / {total}',
   confirmOnWhatsApp: 'விலையும் இருப்பும் வாட்ஸ்அப்பில் உறுதி செய்யப்படும்.',
+  hours: 'திறந்திருக்கும் நேரம்',
+  location: 'இடம்',
+  delivery: 'டெலிவரி',
+  chatOnWhatsApp: 'வாட்ஸ்அப்பில் பேசவும்',
+  callUs: 'எங்களை அழைக்கவும்',
+  callFailed: 'அழைக்க முடியவில்லை. எங்கள் எண்: {phone}.',
+  privacy: 'தனியுரிமைக் கொள்கை',
+  linkFailed: 'பக்கத்தைத் திறக்க முடியவில்லை: {link}',
+  version: 'பதிப்பு {version}',
 };

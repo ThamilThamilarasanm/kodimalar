@@ -1253,7 +1253,7 @@ Start production with an empty catalog. Never import the sample data there.
 Confirm Q5 first.
 
 1. In `app.config.ts`, set light mode, `app-icon.png`, the adaptive icon (`adaptive-foreground.png` on `#7A1E3A`) and the splash screen (`splash-mark.png` on `#FBF8F3`).
-2. Set the production EAS environment to `https://api.<domain>`.
+2. Set the production EAS environment to `https://api.<domain>`. Set `EXPO_PUBLIC_PRIVACY_URL` there to `https://<domain>/privacy`; the build stops without it.
 3. Run `npx eas-cli@latest build --platform android --profile production`. This creates an app bundle, the format the Play Store needs.
 4. Use Play App Signing, so Google protects the final signing key. Keep a copy of the upload key in two safe places.
 
