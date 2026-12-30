@@ -42,6 +42,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      # Linux may otherwise lend these ports to other connections, and the start fails.
+      - name: Reserve the database ports
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - name: Build the database from the migrations
         run: npx supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor
       - run: npm run test:db
