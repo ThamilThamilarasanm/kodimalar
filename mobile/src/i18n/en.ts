@@ -32,6 +32,15 @@ export const en = {
   mrp: 'MRP',
   photoPosition: 'Photo {number} of {total}',
   confirmOnWhatsApp: 'Price and availability will be confirmed on WhatsApp.',
+  hours: 'Opening hours',
+  location: 'Location',
+  delivery: 'Delivery',
+  chatOnWhatsApp: 'Chat on WhatsApp',
+  callUs: 'Call us',
+  callFailed: 'The call could not be started. Our number is {phone}.',
+  privacy: 'Privacy policy',
+  linkFailed: 'The page could not be opened: {link}',
+  version: 'Version {version}',
 };
 
 export type Words = Record<keyof typeof en, string>;

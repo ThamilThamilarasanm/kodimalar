@@ -40,6 +40,15 @@
 | MRP | அதிகபட்ச சில்லறை விலை | |
 | Photo {number} of {total} | படம் {number} / {total} | |
 | Price and availability will be confirmed on WhatsApp. | விலையும் இருப்பும் வாட்ஸ்அப்பில் உறுதி செய்யப்படும். | |
+| Opening hours | திறந்திருக்கும் நேரம் | |
+| Location | இடம் | |
+| Delivery | டெலிவரி | |
+| Chat on WhatsApp | வாட்ஸ்அப்பில் பேசவும் | |
+| Call us | எங்களை அழைக்கவும் | |
+| The call could not be started. Our number is {phone}. | அழைக்க முடியவில்லை. எங்கள் எண்: {phone}. | |
+| Privacy policy | தனியுரிமைக் கொள்கை | |
+| The page could not be opened: {link} | பக்கத்தைத் திறக்க முடியவில்லை: {link} | |
+| Version {version} | பதிப்பு {version} | |
 
 ## Categories
 
