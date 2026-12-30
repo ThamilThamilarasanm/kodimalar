@@ -49,6 +49,11 @@
 | Privacy policy | தனியுரிமைக் கொள்கை | |
 | The page could not be opened: {link} | பக்கத்தைத் திறக்க முடியவில்லை: {link} | |
 | Version {version} | பதிப்பு {version} | |
+| Please update the app | செயலியைப் புதுப்பிக்கவும் | |
+| This version no longer works. Update the app to see our products, or contact us directly. | இந்தப் பதிப்பு இனி இயங்காது. எங்கள் தயாரிப்புகளைப் பார்க்க செயலியைப் புதுப்பிக்கவும், அல்லது எங்களை நேரடியாகத் தொடர்பு கொள்ளவும். | |
+| Update now | இப்போது புதுப்பிக்கவும் | |
+| A new version of the app is ready. | செயலியின் புதிய பதிப்பு தயாராக உள்ளது. | |
+| Not now | இப்போது வேண்டாம் | |
 
 ## Categories
 

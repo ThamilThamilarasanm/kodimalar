@@ -8,6 +8,7 @@ import { CatalogProvider } from './src/catalog/CatalogProvider';
 import { LanguageProvider } from './src/i18n/LanguageProvider';
 import { Navigation } from './src/navigation/Navigation';
 import { fontFiles } from './src/theme';
+import { UpdateGate } from './src/update/UpdateGate';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -23,7 +24,7 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <LanguageProvider>
-        <CatalogProvider>{ready && <Navigation />}</CatalogProvider>
+        <CatalogProvider>{ready && <UpdateGate><Navigation /></UpdateGate>}</CatalogProvider>
       </LanguageProvider>
     </SafeAreaProvider>
   );
