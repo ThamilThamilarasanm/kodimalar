@@ -10,9 +10,9 @@ words as (
 ),
 generated as (
   select n, w.en, w.ta,
-         (select string_agg(w.en[1 + floor(random() * cardinality(w.en))::int], ' ')
+         (select string_agg(w.en[1 + (k + floor(random() * 1000)::int) % cardinality(w.en)], ' ')
           from generate_series(1, 30) k where n > 0) as text_en,
-         (select string_agg(w.ta[1 + floor(random() * cardinality(w.ta))::int], ' ')
+         (select string_agg(w.ta[1 + (k + floor(random() * 1000)::int) % cardinality(w.ta)], ' ')
           from generate_series(1, 22) k where n > 0) as text_ta
   from generate_series(1, 500) n cross join words w
 ),
