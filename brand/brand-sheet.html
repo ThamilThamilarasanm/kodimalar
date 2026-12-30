@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodimalar brand sheet</title>
+<style>
+@font-face{font-family:Arima;font-weight:600;src:url(fonts/Arima-600.ttf)}
+@font-face{font-family:"Mukta Malar";font-weight:400;src:url(fonts/MuktaMalar-400.ttf)}
+@font-face{font-family:"Mukta Malar";font-weight:600;src:url(fonts/MuktaMalar-600.ttf)}
+@font-face{font-family:"Mukta Malar";font-weight:700;src:url(fonts/MuktaMalar-700.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#FBF8F3;color:#2B1B20;font:400 16px/26px "Mukta Malar",sans-serif}
+main{max-width:1040px;margin:auto;padding:48px 24px}
+h1,h2,.d{font-family:Arima,serif;font-weight:600;margin:0}
+h2{font-size:28px;line-height:38px;margin:56px 0 16px;color:#7A1E3A}
+p{margin:0}
+img{display:block;max-width:100%}
+.hero{width:560px}
+.tag{font-size:22px;line-height:32px;margin-top:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.box{background:#fff;border:1px solid #E6DDD6;border-radius:12px;padding:24px;display:flex;align-items:center;justify-content:center;min-height:210px}
+.box img{max-height:165px}
+.dark{background:#7A1E3A;border-color:#7A1E3A}
+.icon{width:120px;border-radius:27px}
+.sw{border-radius:12px;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid #E6DDD6}
+.sw b{font-weight:700}
+.w{color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start}
+.big{font-size:40px;line-height:56px}
+.ui{background:#fff;border:1px solid #E6DDD6;border-radius:12px;padding:16px;max-width:360px}
+.chips,.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.chip,.size{min-height:48px;border:1px solid #E6DDD6;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.chip{border-radius:999px;padding:0 18px}
+.size{width:48px;border-radius:10px}
+.on{background:#7A1E3A;color:#fff;border-color:#7A1E3A}
+.ph{background:#F5E6EA;border-radius:12px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+.ph img{width:50%}
+.price{font-weight:700;font-size:18px;color:#7A1E3A}
+s{color:#6B5A5F;margin-left:8px}
+.btn{height:52px;border-radius:10px;border:1px solid #7A1E3A;display:flex;align-items:center;justify-content:center;font-weight:600;margin-top:12px}
+.sec{color:#7A1E3A;background:#fff}
+.stack>*+*{margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1><img class="hero" src="logo/logo-horizontal.svg" alt="Kodimalar"></h1>
+<p class="tag d">Grace in every thread · <span lang="ta">இழைதோறும் அழகு</span></p>
+
+<h2>Logo</h2>
+<div class="row">
+<div class="box"><img src="logo/logo-stacked.svg" alt="Stacked logo"></div>
+<div class="box dark"><img src="logo/logo-horizontal-reversed.svg" alt="Reversed logo"></div>
+<div class="box"><img src="logo/mark-mono.svg" alt="Single-colour mark"></div>
+<div class="box"><img class="icon" src="logo/app-icon.svg" alt="App icon"></div>
+</div>
+
+<h2>Colour</h2>
+<div class="row">
+<div class="sw w" style="background:#7A1E3A"><b>Arakku</b>#7A1E3A · primary</div>
+<div class="sw w" style="background:#2F5D50"><b>Kodi</b>#2F5D50 · secondary</div>
+<div class="sw" style="background:#E3A72F"><b>Manjal</b>#E3A72F · highlight</div>
+<div class="sw" style="background:#FBF8F3"><b>Malli</b>#FBF8F3 · background</div>
+<div class="sw" style="background:#F5E6EA"><b>Rose tint</b>#F5E6EA · soft fill</div>
+<div class="sw w" style="background:#2B1B20"><b>Ink</b>#2B1B20 · text</div>
+<div class="sw w" style="background:#6B5A5F"><b>Muted ink</b>#6B5A5F · secondary text</div>
+<div class="sw w" style="background:#B3261E"><b>Error</b>#B3261E · errors only</div>
+</div>
+
+<h2>Typography</h2>
+<div class="two">
+<div><p class="d big">Festive sarees</p><p class="d big" lang="ta">பட்டுப் புடவைகள்</p><p>Arima 600, for titles and product names</p></div>
+<div><p style="font-size:22px;line-height:34px">Soft cotton, easy to drape for a full workday.</p><p lang="ta" style="font-size:22px;line-height:34px">மென்மையான பருத்திப் புடவை</p><p style="font-size:22px;line-height:34px;font-weight:700">₹1,499 · ₹1,25,000</p><p>Mukta Malar 400, 600 and 700, for everything else</p></div>
+</div>
+
+<h2>In the app</h2>
+<div class="two">
+<div class="ui">
+<div class="ph"><img src="logo/mark-colour.svg" alt="Photo placeholder"></div>
+<p style="margin-top:12px">Sample cotton saree</p>
+<p><span class="price">₹1,499</span><s>₹1,899</s></p>
+</div>
+<div class="stack">
+<div class="chips"><span class="chip on">Sarees</span><span class="chip">Chudidhars</span><span class="chip" lang="ta">குர்திகள்</span></div>
+<div class="sizes"><span class="size">S</span><span class="size on">M</span><span class="size">L</span><span class="size">XL</span></div>
+<div style="max-width:360px"><div class="btn on">Order via WhatsApp</div><div class="btn sec">Call to order</div></div>
+</div>
+</div>
+</main>
+</body>
+</html>
