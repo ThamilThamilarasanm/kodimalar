@@ -10,6 +10,9 @@ if (isProduction) {
       `A production app must use our own https address, but EXPO_PUBLIC_API_URL is "${url}".`,
     );
   }
+  if (!process.env.EXPO_PUBLIC_SENTRY_DSN) {
+    throw new Error('A production app needs EXPO_PUBLIC_SENTRY_DSN, or we would never hear about crashes.');
+  }
   // The Play Store requires a privacy policy, and the About page links to it.
   if (!process.env.EXPO_PUBLIC_PRIVACY_URL?.startsWith('https://')) {
     throw new Error('A production app needs EXPO_PUBLIC_PRIVACY_URL, the https address of the privacy policy.');
@@ -22,7 +25,7 @@ const config: ExpoConfig = {
   owner: 'thamilthamilarasanm',
   name: isProduction ? 'Kodimalar' : 'Kodimalar Preview',
   slug: 'kodimalar',
-  version: '1.1.0',
+  version: '1.2.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/logo/app-icon.png',
@@ -42,6 +45,8 @@ const config: ExpoConfig = {
     'expo-image',
     'expo-localization',
     'expo-sqlite',
+    // Uploads the list of file names for crash reports. The upload token is a secret on Expo, never in this repository.
+    ['@sentry/react-native/expo', { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT }],
   ],
   updates: { url: `https://u.expo.dev/${projectId}` },
   extra: { eas: { projectId } },

@@ -1126,7 +1126,7 @@ These must be in the first public release, because an installed app cannot gain 
 
 **Done when**
 - [ ] A deliberate crash in the preview app appears in Sentry with readable file names, and contains no personal data.
-- [ ] Raising `min_version` in the development `app_release` table shows the update screen.
+- [x] Raising `min_version` in the development `app_release` table shows the update screen.
 
 ### Task 4.10 Quality pass
 

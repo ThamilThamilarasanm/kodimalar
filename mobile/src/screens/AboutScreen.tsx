@@ -13,8 +13,13 @@ import { color, space } from '../theme';
 import { openLink } from '../utils/contact';
 import { TextStylesScreen } from './TextStylesScreen';
 
-// The test page for text is never shown to customers.
+// The test buttons are never shown to customers.
 const isPreview = Application.applicationId !== 'com.kodimalar.app';
+
+/** The link must arrive as "[link]", which proves that private text is removed. */
+const testCrash = () => {
+  throw new Error('Test crash. Private link: https://wa.me/910000000000?text=private');
+};
 
 export function AboutScreen() {
   const { catalog } = useCatalog();
@@ -70,6 +75,7 @@ export function AboutScreen() {
           onPress={() => setShowTextStyles((shown) => !shown)}
         />
       )}
+      {isPreview && <Button kind="secondary" label="Crash the app (test)" onPress={testCrash} />}
       {showTextStyles && <TextStylesScreen />}
     </ScrollView>
   );
