@@ -11,5 +11,5 @@
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["scripts/**/*.ts"]
+  "include": ["scripts/**/*.ts", "db-tests/**/*.ts", "vitest.config.ts"]
 }

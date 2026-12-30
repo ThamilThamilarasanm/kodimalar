@@ -44,6 +44,7 @@ jobs:
       - run: npm run typecheck
       - name: Build the database from the migrations
         run: npx supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor
+      - run: npm run test:db
       - name: Check the public API
         run: |
           key=$(npx supabase status -o env | sed -n 's/^PUBLISHABLE_KEY="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p')
