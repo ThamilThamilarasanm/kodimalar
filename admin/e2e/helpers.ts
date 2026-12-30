@@ -95,13 +95,13 @@ export async function expectToFit(page: Page, name: string) {
 
 /** Any crash, or anything our security policy blocks, fails the test. */
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  page: async ({ page }, runTest) => {
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(error.message));
     page.on('console', (message) => {
       if (/Content Security Policy/i.test(message.text())) problems.push(message.text());
     });
-    await use(page);
+    await runTest(page);
     expect(problems).toEqual([]);
   },
 });
