@@ -1,0 +1,32 @@
+import type { ExpoConfig } from 'expo/config';
+
+const isProduction = process.env.APP_VARIANT === 'production';
+
+// The address is built into the app, so a wrong one would reach every customer.
+if (isProduction) {
+  const url = process.env.EXPO_PUBLIC_API_URL ?? '';
+  if (!url.startsWith('https://') || url.includes('supabase.co')) {
+    throw new Error(
+      `A production app must use our own https address, but EXPO_PUBLIC_API_URL is "${url}".`,
+    );
+  }
+}
+
+const config: ExpoConfig = {
+  name: isProduction ? 'Kodimalar' : 'Kodimalar Preview',
+  slug: 'kodimalar',
+  version: '1.0.0',
+  orientation: 'portrait',
+  userInterfaceStyle: 'light',
+  icon: './assets/logo/app-icon.png',
+  backgroundColor: '#FBF8F3',
+  android: {
+    package: isProduction ? 'com.kodimalar.app' : 'com.kodimalar.app.preview',
+    adaptiveIcon: {
+      foregroundImage: './assets/logo/adaptive-foreground.png',
+      backgroundColor: '#7A1E3A',
+    },
+  },
+};
+
+export default config;
