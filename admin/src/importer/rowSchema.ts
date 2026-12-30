@@ -96,14 +96,16 @@ export function checkRows(
     }
 
     const images = list('images').map((name) => name.toLowerCase());
-    if (images.length < 1 || images.length > 8) {
-      fail('images', 'Write 1 to 8 photo file names, separated by |.');
+    if (images.length < 1) {
+      fail('images', 'This product has no photo. Write the file name of its photo here, such as sar-001-1.jpg.');
+    } else if (images.length > 8) {
+      fail('images', 'Use at most 8 photo file names, separated by |.');
     }
     for (const name of images) {
       if (!photoName.test(name)) {
         fail('images', `${name} cannot be used. Rename the photo using only letters, numbers, dots, dashes and underscores, ending in .jpg, .jpeg, .png or .webp.`);
       } else if (!photos.has(name)) {
-        fail('images', `${name} was not selected and has not been uploaded before. Select this photo too, or correct the name.`);
+        fail('images', `${name} was not selected and has not been uploaded before. Add it in the photos box, together with the other photos, or correct the name.`);
       }
     }
 
