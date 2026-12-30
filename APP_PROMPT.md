@@ -17,7 +17,7 @@ For anything still marked `TODO`, use sample data, keep it marked, and list it a
 | Location and delivery area | Delivers across Tamil Nadu. Exact location `TODO` |
 | Business story | `TODO`: placeholder in `brand/BRAND_GUIDELINES.md`, section 8 |
 | Logo, colours, fonts and design standards | `brand/BRAND_GUIDELINES.md`, `brand/tokens.json`, `brand/logo/` |
-| Domain name for the server | `TODO` (see section 8) |
+| Domain name | `TODO` (see section 8) |
 | Android package ID (permanent once published) | `com.kodimalar.app`, to confirm before release |
 
 ## 2. Role and goal
@@ -25,12 +25,12 @@ For anything still marked `TODO`, use sample data, keep it marked, and list it a
 Act as a senior full-stack engineer. Build a small, production-quality system with three parts:
 
 1. **Android app** for customers to browse the catalog and order through WhatsApp.
-2. **Backend** on Supabase (PostgreSQL, photo storage and staff sign-in), behind a small gateway on our own address. It is the single source of catalog data.
+2. **Backend** on Supabase (PostgreSQL, photo storage and staff sign-in), on our own web address at launch. It is the single source of catalog data.
 3. **Admin web page** where business users upload the catalog as a CSV file with photos, and quickly mark items sold out or change a price.
 
 ```text
 Business user -> Admin page  -> Supabase (database, photos, sign-in)
-Customer      -> Android app -> Gateway -> Supabase (read only)
+Customer      -> Android app -> Supabase (read only)
 Customer      -> WhatsApp    -> Business
 ```
 
@@ -136,7 +136,7 @@ A simple admin form edits the contact numbers, hours, location, story and WhatsA
 
 **App:** Expo with strict TypeScript, starting from the blank TypeScript template. Use the newest stable SDK that the Play Store version of Expo Go supports; check this at setup time. Use React Navigation, not Expo Router. Install packages with `npx expo install`, stay Expo Go compatible, and add no UI component library.
 
-**Backend:** Supabase, with versioned database migrations and all business rules in database functions that check the user and the data. Phones and browsers never contact `supabase.co` directly; they use a small Cloudflare Worker gateway, because Indian providers blocked that address for eight days in 2026.
+**Backend:** Supabase, with versioned database migrations and all business rules in database functions that check the user and the data. Development uses Supabase directly. Before the first Play Store release, phones and browsers must use our own address instead of `supabase.co`, because Indian providers blocked that address for eight days in 2026.
 
 **Admin page:** a small React and TypeScript web page. It reads the CSV with an established parser and resizes photos in the browser.
 
@@ -153,7 +153,6 @@ brand/          guidelines, design tokens, logos, fonts (already created)
 mobile/         Expo app
 supabase/       database migrations
 db-tests/       database tests
-gateway/        public API gateway
 admin/          admin web page
 sample-data/    products.csv, images/, IMAGE_SOURCES.md
 docs/           implementation plan and guides
@@ -170,11 +169,10 @@ scripts/        brand copy, photo cleanup
 
 | Endpoint | Access |
 |---|---|
-| `GET /v1/status` (catalog revision and app versions) | Public |
-| `GET /v1/catalog` (categories, products and business details) | Public |
-| `GET /privacy` | Public |
-| `GET /images/...` | Public |
-| `GET /health` | Public |
+| `get_status` (catalog revision and app versions) | Public |
+| `get_catalog` (categories, products and business details) | Public |
+| Photos in Storage | Public |
+| Privacy policy page | Public |
 | Admin sign-in, quick edit, upload preview, confirm, export, history, settings | Signed-in admin only, through database functions on a separate address |
 
 Resize photos on upload into a grid thumbnail and a larger detail version, so the app stays fast on mobile data.
@@ -188,7 +186,8 @@ Resize photos on upload into a grid thumbnail and a larger detail version, so th
 ## 8. Hosting
 
 - Supabase hosts the database, photos and staff sign-in. Development uses the free plan; the live service uses a paid plan.
-- Cloudflare Workers host the gateway and admin page. The live app uses a **permanent HTTPS address on the owner's domain**, because it is built into the app.
+- The live app uses a **permanent HTTPS address on the owner's domain**, because it is built into the app. Whether Supabase or Cloudflare provides it is decided in Phase 5.
+- The admin page runs on the PC during development and needs a small static web host at launch.
 - A real Android phone can test the development version from anywhere, without a local server.
 - Back up the database and photos daily to a different provider, and test a restore.
 - Monitor the service from outside, and send alerts for downtime and failed backups.
@@ -197,7 +196,7 @@ Resize photos on upload into a grid thumbnail and a larger detail version, so th
 - Staff sign in with a password and an authenticator code. Public sign-up is off.
 - All tables are closed to the public by default. Every admin function checks the user in the database.
 - Limit upload sizes. Accept only JPG, PNG and WebP photos, verified by decoding them, and remove hidden location data.
-- Never put the Supabase secret key in the app, admin page, gateway or repository.
+- Never put the Supabase secret key in the app, admin page or repository.
 - Escape cell values that could run as spreadsheet formulas in exported CSV files, and make sure they import back unchanged.
 - Rate-limit the public API.
 - Keep the admin page on its own address.
@@ -217,7 +216,7 @@ The plan is complete: follow `docs/IMPLEMENTATION_PLAN.md`.
 
 0. **Setup:** tools, repository, and slow items such as the Play Store account.
 1. **Thin version:** one product shown in an installed app on mobile data, with WhatsApp.
-2. **Database and gateway:** access rules, import logic and public API, with tests.
+2. **Database:** access rules, import logic and public API, with tests.
 3. **Admin page:** sign-in, quick edit, upload with preview, export, history, settings and sample data.
 4. **App:** all three screens in both languages, ordering, offline use, updates and crash reports.
 5. **Release:** production Supabase project, domain, backups, monitoring, real content, Play Store and guides.
