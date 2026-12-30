@@ -6,10 +6,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useCatalog } from '../catalog/CatalogProvider';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
+import { ContactButtons } from '../components/ContactButtons';
 import { LanguageSwitch } from '../components/LanguageSwitch';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { color, space } from '../theme';
-import { callShop, openLink, openWhatsApp } from '../utils/contact';
+import { openLink } from '../utils/contact';
 import { TextStylesScreen } from './TextStylesScreen';
 
 // The test page for text is never shown to customers.
@@ -19,13 +20,12 @@ export function AboutScreen() {
   const { catalog } = useCatalog();
   const { words, local } = useLanguage();
   const insets = useSafeAreaInsets();
-  const [problem, setProblem] = useState('');
+  const [privacyFailed, setPrivacyFailed] = useState(false);
   const [showTextStyles, setShowTextStyles] = useState(false);
   const business = catalog?.business;
   // The page is written in task 5.5. Production builds refuse to start without its address.
   const privacyUrl = process.env.EXPO_PUBLIC_PRIVACY_URL;
 
-  const attempt = async (opening: Promise<boolean>, failed: string) => setProblem((await opening) ? '' : failed);
   const facts = business ? [
     { title: words.hours, text: local(business.hours) },
     { title: words.location, text: local(business.location) },
@@ -49,28 +49,17 @@ export function AboutScreen() {
               <AppText>{text}</AppText>
             </View>
           ))}
-          {problem !== '' && <AppText tone="error" accessibilityRole="alert">{problem}</AppText>}
-          <Button
-            label={words.chatOnWhatsApp} icon="logo-whatsapp"
-            onPress={() => void attempt(
-              openWhatsApp(business.whatsappNumber),
-              words.whatsAppFailed.replace('{phone}', business.phoneNumber),
-            )}
-          />
-          <Button
-            kind="secondary" label={words.callUs} icon="call-outline"
-            onPress={() => void attempt(
-              callShop(business.phoneNumber),
-              words.callFailed.replace('{phone}', business.phoneNumber),
-            )}
-          />
+          <ContactButtons business={business} />
         </>
       )}
       {privacyUrl && (
         <Button
           kind="secondary" label={words.privacy} icon="document-text-outline"
-          onPress={() => void attempt(openLink(privacyUrl), words.linkFailed.replace('{link}', privacyUrl))}
+          onPress={async () => setPrivacyFailed(!(await openLink(privacyUrl)))}
         />
+      )}
+      {privacyFailed && privacyUrl && (
+        <AppText tone="error" accessibilityRole="alert">{words.linkFailed.replace('{link}', privacyUrl)}</AppText>
       )}
       <AppText variant="caption" tone="textMuted" style={styles.centred}>
         {words.version.replace('{version}', `${Application.nativeApplicationVersion} (${Application.nativeBuildVersion})`)}
