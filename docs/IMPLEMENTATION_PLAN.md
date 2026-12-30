@@ -915,7 +915,7 @@ Build `photos.ts` from section 5.5. Test it in a real browser with Vitest's brow
 **Tests:** both files have the right widths; a sideways photo becomes upright; location data is gone; a text file named `.jpg` rejected; duplicate names rejected; a small photo is not enlarged.
 
 **Done when**
-- [ ] All tests pass, and 50 phone photos can be prepared without the page freezing or crashing.
+- [x] All tests pass, and 50 phone photos can be prepared without the page freezing or crashing.
 
 ### Task 3.6 Upload, preview and export
 
