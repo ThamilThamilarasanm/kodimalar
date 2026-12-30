@@ -6,6 +6,7 @@ export default defineConfig({
   workers: 1, // the tests share one database
   timeout: 60_000,
   use: {
+    channel: 'chrome', // already installed on GitHub's machines
     baseURL: 'http://127.0.0.1:4173',
     viewport: { width: 360, height: 740 },
     trace: 'retain-on-failure',

@@ -56,7 +56,6 @@ jobs:
         working-directory: admin
         run: |
           npm ci
-          npx playwright install --with-deps --only-shell chromium
           status=$(cd .. && npx supabase status -o env)
           setting() { echo "$status" | grep "^$1=" | cut -d= -f2- | tr -d '"'; }
           export VITE_API_URL=http://127.0.0.1:54321 VITE_API_KEY="$(setting PUBLISHABLE_KEY)" LOCAL_SECRET_KEY="$(setting SECRET_KEY)"
