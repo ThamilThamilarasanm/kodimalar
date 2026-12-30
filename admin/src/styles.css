@@ -8,6 +8,7 @@
 body {
   margin: 0; background: var(--color-background); color: var(--color-text);
   font: 400 1rem/1.625 'Mukta Malar', sans-serif;
+  font-variant-numeric: lining-nums;
 }
 h1, h2, p, ul { margin: 0; padding: 0; }
 h1 { font: 600 1.375rem/1.45 Arima, serif; }
