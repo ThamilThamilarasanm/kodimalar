@@ -25,12 +25,12 @@ For anything still marked `TODO`, use sample data, keep it marked, and list it a
 Act as a senior full-stack engineer. Build a small, production-quality system with three parts:
 
 1. **Android app** for customers to browse the catalog and order through WhatsApp.
-2. **API and PostgreSQL database** on a small Linux cloud server, as the single source of catalog data.
+2. **Backend** on Supabase (PostgreSQL, photo storage and staff sign-in), behind a small gateway on our own address. It is the single source of catalog data.
 3. **Admin web page** where business users upload the catalog as a CSV file with photos, and quickly mark items sold out or change a price.
 
 ```text
-Business user -> Admin page -> API -> PostgreSQL + image folder
-Customer      -> Android app -> API (read only)
+Business user -> Admin page  -> Supabase (database, photos, sign-in)
+Customer      -> Android app -> Gateway -> Supabase (read only)
 Customer      -> WhatsApp    -> Business
 ```
 
@@ -113,14 +113,14 @@ One row per product. Provide a downloadable template with sample rows.
 | `row_version` | No | Included in exports; used to detect an outdated file |
 
 ### 5.2 Upload flow
-1. The user signs in and selects a CSV, plus a ZIP of photos when there are new ones.
-2. The server checks everything and shows a preview: new, changed and unchanged products, and errors with row number, column and a plain-language fix.
+1. The user signs in and selects a CSV, plus any new photos. No ZIP file is needed.
+2. The system checks everything and shows a preview: new, changed and unchanged products, and errors with row number, column and a plain-language fix.
 3. The user confirms, and the import runs as a single transaction. If there are any errors, nothing is imported.
 
 ### 5.3 Import rules
 - Match products by `product_code`: update existing ones and add new ones.
 - A product missing from the CSV is **not** deleted. Hide it with `active = no`.
-- Images may come from the ZIP or already exist on the server. A missing image is an error.
+- Images may be selected with the CSV or already be uploaded. A missing image is an error.
 - Accept UTF-8 with or without a byte order mark. Reject other encodings with a message explaining Excel's **CSV UTF-8** format, because Excel's plain CSV format can destroy Tamil text.
 - Provide an export of the current catalog in the same CSV format, so users can download, edit and upload again.
 - Require confirmation when a file is older than the current product, would undo a quick edit, or replaces a photo used by other products.
@@ -136,9 +136,13 @@ A simple admin form edits the contact numbers, hours, location, story and WhatsA
 
 **App:** Expo with strict TypeScript, starting from the blank TypeScript template. Use the newest stable SDK that the Play Store version of Expo Go supports; check this at setup time. Use React Navigation, not Expo Router. Install packages with `npx expo install`, stay Expo Go compatible, and add no UI component library.
 
-**Server:** Node.js LTS, TypeScript, Fastify, PostgreSQL, versioned database migrations, and schema validation of all input. Serve the admin page from the same server and keep it simple. Use an established CSV parser; do not split lines by hand.
+**Backend:** Supabase, with versioned database migrations and all business rules in database functions that check the user and the data. Phones and browsers never contact `supabase.co` directly; they use a small Cloudflare Worker gateway, because Indian providers blocked that address for eight days in 2026.
 
-**Packaging:** Docker Compose, with separate development, staging and production environments that never share data or passwords. Keep secrets in `.env` files that are not committed, with example files.
+**Admin page:** a small React and TypeScript web page. It reads the CSV with an established parser and resizes photos in the browser.
+
+**Environments:** separate Supabase projects for development and production that never share data or passwords. Never commit secrets.
+
+**Git:** small atomic commits, one logical change each, with tests passing. See section 2.4 of the plan.
 
 **Detailed design:** `docs/IMPLEMENTATION_PLAN.md` decides the exact schema, API and file layout.
 
@@ -147,29 +151,31 @@ A simple admin form edits the contact numbers, hours, location, story and WhatsA
 ```text
 brand/          guidelines, design tokens, logos, fonts (already created)
 mobile/         Expo app
-server/         API, admin page, migrations, seed data
+supabase/       database migrations
+db-tests/       database tests
+gateway/        public API gateway
+admin/          admin web page
 sample-data/    products.csv, images/, IMAGE_SOURCES.md
 docs/           implementation plan and guides
-scripts/        brand copy, deploy, backup, restore
-compose.dev.yml, compose.prod.yml
+scripts/        brand copy, photo cleanup
 ```
 
 ### Database
 - `categories`: key, English and Tamil names, display order. Seed the six categories.
 - `products`: the CSV fields, plus created and updated times. Store prices as exact values, not floating point.
 - `product_images`: product, file name, display order.
-- Business settings, admin users and sessions, import history, and the catalog revision.
+- Business settings, admin users, import history, and the catalog revision.
 
 ### API
 
 | Endpoint | Access |
 |---|---|
-| `GET /api/v1/status` (catalog revision and app versions) | Public |
-| `GET /api/v1/catalog` (categories, products and business details) | Public |
+| `GET /v1/status` (catalog revision and app versions) | Public |
+| `GET /v1/catalog` (categories, products and business details) | Public |
 | `GET /privacy` | Public |
 | `GET /images/...` | Public |
 | `GET /health` | Public |
-| Admin sign-in, quick edit, upload preview, confirm, export, history, settings | Signed-in admin only, on a separate address |
+| Admin sign-in, quick edit, upload preview, confirm, export, history, settings | Signed-in admin only, through database functions on a separate address |
 
 Resize photos on upload into a grid thumbnail and a larger detail version, so the app stays fast on mobile data.
 
@@ -181,19 +187,20 @@ Resize photos on upload into a grid thumbnail and a larger detail version, so th
 
 ## 8. Hosting
 
-- Production runs on a small Linux cloud server in an Indian region. The Windows PC is for development only.
-- Customers reach the API through **HTTPS on a permanent address**, because the address is built into the app.
-- Use a Cloudflare Tunnel with the owner's domain, so no web ports are open. Never expose PostgreSQL to the internet.
-- Restart everything automatically after a server restart.
-- Back up the database and images daily, keep an encrypted copy away from the server, and test a restore.
-- Monitor the service from outside, and send alerts for downtime, failed backups and low disk space.
+- Supabase hosts the database, photos and staff sign-in. Development uses the free plan; the live service uses a paid plan.
+- Cloudflare Workers host the gateway and admin page. The live app uses a **permanent HTTPS address on the owner's domain**, because it is built into the app.
+- A real Android phone can test the development version from anywhere, without a local server.
+- Back up the database and photos daily to a different provider, and test a restore.
+- Monitor the service from outside, and send alerts for downtime and failed backups.
 
 ## 9. Security
-- Hash admin passwords, limit sign-in attempts, use secure session cookies, and protect forms against cross-site requests. Provide no default password.
-- Limit upload sizes, including the unpacked ZIP size. Accept only JPG, PNG and WebP, verified by content, and block ZIP paths that escape the target folder.
+- Staff sign in with a password and an authenticator code. Public sign-up is off.
+- All tables are closed to the public by default. Every admin function checks the user in the database.
+- Limit upload sizes. Accept only JPG, PNG and WebP photos, verified by decoding them, and remove hidden location data.
+- Never put the Supabase secret key in the app, admin page, gateway or repository.
 - Escape cell values that could run as spreadsheet formulas in exported CSV files, and make sure they import back unchanged.
 - Rate-limit the public API.
-- Put the admin page on its own address behind a second sign-in step, such as Cloudflare Access.
+- Keep the admin page on its own address.
 
 ## 10. Design and quality
 - Follow `brand/BRAND_GUIDELINES.md` for the app and the admin page. If it conflicts with this file on visual design, the brand guidelines win.
@@ -210,15 +217,15 @@ The plan is complete: follow `docs/IMPLEMENTATION_PLAN.md`.
 
 0. **Setup:** tools, repository, and slow items such as the Play Store account.
 1. **Thin version:** one product shown in an installed app on mobile data, with WhatsApp.
-2. **Server:** public API, sample data and import logic with tests.
-3. **Admin page:** sign-in, quick edit, upload with preview, export, history and settings.
+2. **Database and gateway:** access rules, import logic and public API, with tests.
+3. **Admin page:** sign-in, quick edit, upload with preview, export, history, settings and sample data.
 4. **App:** all three screens in both languages, ordering, offline use, updates and crash reports.
-5. **Release:** cloud server, backups, monitoring, real content, Play Store and guides.
+5. **Release:** production Supabase project, domain, backups, monitoring, real content, Play Store and guides.
 
 ## 12. Guides
 
-- **Business user guide**, no technical knowledge assumed: fill in the CSV in Excel or Google Sheets, name and zip photos, upload, fix errors, hide a product, mark items sold out, change business details.
-- **Setup guide for Windows**, with exact commands and expected results: prerequisites, running the server and app, and connecting a phone with Expo Go.
+- **Business user guide**, no technical knowledge assumed: fill in the CSV in Excel or Google Sheets, name photos, upload, fix errors, hide a product, mark items sold out, change business details.
+- **Setup guide for Windows**, with exact commands and expected results: prerequisites, running the app and database tests, and connecting a phone with Expo Go.
 - **Operations guide:** deploy, roll back, release app updates, back up, restore and respond to alerts.
 
 Check current Expo documentation and Google Play requirements.
@@ -234,7 +241,8 @@ Check current Expo documentation and Google Play requirements.
 - [ ] The app installed from the Play Store works on mobile data.
 - [ ] In airplane mode, after two restarts, the app shows the full saved catalog and an offline notice.
 - [ ] Admin functions cannot be used without signing in.
-- [ ] The service recovers after a server restart, and an off-server backup has been restored successfully.
+- [ ] The app and admin page work on a network where `supabase.co` is blocked.
+- [ ] A backup kept outside Supabase has been restored successfully.
 - [ ] No reference images or `TODO` details remain at launch.
 
 Report which items were actually tested and which still need checking on a physical phone.
