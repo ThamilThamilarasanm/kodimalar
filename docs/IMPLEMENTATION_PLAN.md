@@ -523,7 +523,7 @@ Upload only after the user confirms. If a file with that name already exists, tr
 
 ### 5.6 Preview
 
-`admin_preview_import(rows, photos)` changes nothing. It labels each product **new**, **changed** (with old and new values, including photos) or **unchanged**, returns the current revision, and adds a `confirm` issue for each of these:
+`admin_preview_import(product_rows, photos)` changes nothing. It labels each product **new**, **changed** (with old and new values, including photos) or **unchanged**, returns the current revision, and adds a `confirm` issue for each of these:
 
 | Situation | How to detect it | Message example |
 |---|---|---|
@@ -535,7 +535,7 @@ The database returns codes and values; the admin page writes the sentences.
 
 ### 5.7 Apply
 
-`admin_apply_import(id, csv_name, rows, photos, base_revision, confirmed)`:
+`admin_apply_import(import_id, csv_name, product_rows, photos, base_revision, confirmed)`:
 
 ```text
 check the user is an admin
@@ -571,7 +571,7 @@ export const restoreCell = (v: string) => (/^'+[=+\-@\t\r]/.test(v) ? v.slice(1)
 
 ### 5.9 Quick edit
 
-`admin_quick_edit(code, row_version, price, available)` handles everyday changes from a phone.
+`admin_quick_edit(product_code, known_version, new_price, new_available)` handles everyday changes from a phone.
 
 1. If `row_version` no longer matches, change nothing. The page says: "This product was just changed. Check it and try again."
 2. If the price would be above the MRP, ask the user to correct the price, or use a CSV to change the MRP.
@@ -811,7 +811,7 @@ Run the jobs in parallel. Add a check that fails if a Supabase secret key (`sb_s
 **Tests:** every `admin_*` function refuses: not signed in, signed in but not an admin, and an admin who skipped the second step.
 
 **Done when**
-- [ ] All tests pass, and adding an unprotected test table makes them fail.
+- [x] All tests pass, and adding an unprotected test table makes them fail.
 
 ### Task 2.2 Import functions
 
@@ -837,7 +837,7 @@ Build one private comparison function, then `admin_preview_import` and `admin_ap
 For the simultaneous case, use two connections and clean up afterwards, because one rolled-back transaction cannot show it.
 
 **Done when**
-- [ ] All tests pass.
+- [x] All tests pass.
 
 ### Task 2.3 Other admin functions
 
@@ -846,7 +846,7 @@ Build `admin_list_products`, `admin_quick_edit`, `admin_save_business` and `admi
 **Tests:** old `row_version` changes nothing; price above MRP refused; revision changes only after a successful change; the product list includes hidden products and is complete with 1,000 rows.
 
 **Done when**
-- [ ] All tests pass.
+- [x] All tests pass.
 
 ### Task 2.4 Complete the public catalog
 
