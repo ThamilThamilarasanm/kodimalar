@@ -58,7 +58,7 @@ Version 4, 30 December 2026. Development uses Supabase only; the choice of our o
 | Own web address | Decided in task 5.1 | Needed for launch, not for development; see section 2.1 |
 | Admin page | React, Vite and TypeScript | Same language and component style as the app |
 | CSV / photos | `papaparse` / the browser's own image tools | Supabase functions [cannot run `sharp`](https://supabase.com/docs/guides/functions/examples/image-manipulation), so photos are prepared in the browser |
-| App | Expo, strict TypeScript, React Navigation | SDK 58 was the stable release when checked, and SDK 59 was in beta. Task 1.3 picks one; do not upgrade during the project |
+| App | Expo, strict TypeScript, React Navigation | SDK 58, the stable release when the project started. Do not upgrade during the project |
 | Saved catalog | About 100 lines of our own code on `expo-sqlite/kv-store` | One download needs no data-fetching library, and avoids its cache-expiry problems |
 | App photos | `expo-image` | Keeps viewed photos on the phone |
 | App fixes | Expo EAS Update | Delivers JavaScript fixes without a new install |
@@ -696,7 +696,7 @@ It prints one line per check and fails if any is wrong. Use it after every datab
 
 ### Task 1.3 App project
 
-1. In the [Expo documentation](https://docs.expo.dev), choose the newest **stable** SDK that supports the installed Node.js version and meets Google Play's current target API requirement. Record the choice here: `SDK ____`.
+1. In the [Expo documentation](https://docs.expo.dev), choose the newest **stable** SDK that supports the installed Node.js version and meets Google Play's current target API requirement. Record the choice here: **SDK 58**, chosen on 30 December 2026; it supports Node.js 26.
 2. Create the project:
 
    ```powershell
@@ -784,7 +784,7 @@ Create `.github/workflows/ci.yml`, running on every pull request and on `main`:
 Run the jobs in parallel. Add a check that fails if a Supabase secret key (`sb_secret_`) appears in the repository. Protect `main` so changes need passing checks, if the GitHub plan allows it for private repositories. Otherwise, reviewers must check the result.
 
 **Done when**
-- [ ] A pull request with a deliberate type error shows as failed.
+- [x] A pull request with a deliberate type error shows as failed.
 
 > **Gate 1:** the owner opens the installed preview app on mobile data and sees a product from Supabase.
 

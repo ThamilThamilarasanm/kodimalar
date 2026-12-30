@@ -12,7 +12,10 @@ if (isProduction) {
   }
 }
 
+const projectId = 'e5322f38-ce2d-4143-9930-988486e9de2f';
+
 const config: ExpoConfig = {
+  owner: 'thamilthamilarasanm',
   name: isProduction ? 'Kodimalar' : 'Kodimalar Preview',
   slug: 'kodimalar',
   version: '1.0.0',
@@ -27,6 +30,10 @@ const config: ExpoConfig = {
       backgroundColor: '#7A1E3A',
     },
   },
+  // An update reaches only apps with the same version. Increase "version" for native changes.
+  runtimeVersion: { policy: 'appVersion' },
+  updates: { url: `https://u.expo.dev/${projectId}` },
+  extra: { eas: { projectId } },
 };
 
 export default config;
