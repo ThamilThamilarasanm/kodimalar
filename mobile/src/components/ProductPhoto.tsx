@@ -4,8 +4,14 @@ import { StyleSheet, View } from 'react-native';
 import { photoUrl } from '../api/client';
 import { color, productImageAspectRatio } from '../theme';
 
+type Props = {
+  name?: string;
+  small?: string; // shown until the large photo is there, and offline if it was seen in the list
+  faded?: boolean;
+};
+
 /** The brand mark shows while the photo loads, and stays when there is none. Viewed photos stay on the phone. */
-export function ProductPhoto({ name, faded = false }: { name?: string; faded?: boolean }) {
+export function ProductPhoto({ name, small, faded = false }: Props) {
   const [loaded, setLoaded] = useState<string>();
   return (
     <View style={styles.frame}>
@@ -15,6 +21,7 @@ export function ProductPhoto({ name, faded = false }: { name?: string; faded?: b
       {name !== undefined && (
         <Image
           source={photoUrl(name)} cachePolicy="disk" contentFit="cover" transition={150}
+          placeholder={small === undefined ? undefined : photoUrl(small)} placeholderContentFit="cover"
           onLoad={() => setLoaded(name)} style={[StyleSheet.absoluteFill, faded && styles.faded]}
         />
       )}
