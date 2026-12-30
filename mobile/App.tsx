@@ -41,6 +41,7 @@ export default function App() {
     <ScrollView contentContainerStyle={styles.page}>
       <StatusBar style="dark" />
       <Text style={styles.title}>Kodimalar</Text>
+      <Text style={styles.text}>Grace in every thread</Text>
       {!catalog && !error && <ActivityIndicator size="large" accessibilityLabel="Loading" />}
       {error && (
         <View style={styles.block}>
