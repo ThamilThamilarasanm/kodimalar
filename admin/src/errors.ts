@@ -19,13 +19,16 @@ const sentences: Record<string, string> = {
   PRICE_ABOVE_MRP:
     'The price is higher than the MRP. Enter a lower price, or change the MRP by uploading a CSV.',
   CATALOG_CHANGED: 'Someone changed the catalog in the meantime. Nothing was published. Check the files again.',
+  FIELD_EMPTY: 'A field is empty. Fill in every field and save again.',
+  TEMPLATE_NEEDS_CODE: 'A WhatsApp message is missing {code}. Add it and save again.',
+  UNKNOWN_PLACEHOLDER: 'A WhatsApp message has a word in { } that cannot be filled in. Correct it and save again.',
   PUBLISH_UNSURE:
     'The connection was lost, so it is not certain that this was published. Press Publish again; it cannot publish twice.',
   PHOTO_NOT_UPLOADED: 'A photo could not be uploaded. Nothing was published. Try again.',
   PHOTO_MISSING: 'A photo did not arrive. Nothing was published. Check the files again.',
   IMPORT_HAS_ERRORS: 'The catalog changed in the meantime. Nothing was published. Check the files again.',
   CONFIRMATION_NEEDED: 'Something new needs your confirmation. Nothing was published. Check the files again.',
-  '23514': 'A value in the file is not allowed. Nothing was published. Check the files again.',
+  '23514': 'A value is not allowed, so nothing was saved. Check what you entered and try again.',
   // Sign-in codes from Supabase
   invalid_credentials: 'The email or password is not right. Check both and try again.',
   mfa_verification_failed: 'That code is not right. Wait for a new code in the app and enter it.',

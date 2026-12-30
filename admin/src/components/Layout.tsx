@@ -5,6 +5,8 @@ import { auth } from '../supabase.ts';
 const pages = [
   { path: '/', name: 'Products' },
   { path: '/upload', name: 'Upload' },
+  { path: '/history', name: 'History' },
+  { path: '/business', name: 'Business details' },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {

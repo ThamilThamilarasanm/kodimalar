@@ -2,6 +2,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { ApiError } from './errors.ts';
+import type { Business } from './business.ts';
 import type { DatabaseIssue } from './importer/describe.ts';
 import type { Category, ImportRow } from './importer/rowSchema.ts';
 
@@ -103,6 +104,44 @@ export const applyImport = (plan: {
     base_revision: plan.baseRevision, confirmed: plan.confirmed,
   }, importCounts);
 
+const importRecord = z.object({
+  id: z.string(),
+  admin_email: z.string(),
+  csv_file_name: z.string(),
+  added_count: z.number(),
+  changed_count: z.number(),
+  unchanged_count: z.number(),
+  created_at: z.string(),
+});
+export type ImportRecord = z.infer<typeof importRecord>;
+
+/** The latest 50, newest first. */
+export const listImports = () => callServer('admin_list_imports', {}, z.array(importRecord));
+
+export async function getBusiness(): Promise<Business> {
+  const both = z.object({ en: z.string(), ta: z.string() });
+  const answer = z.object({
+    business: z.object({
+      whatsappNumber: z.string(), phoneNumber: z.string(),
+      hours: both, location: both, delivery: both, story: both,
+      orderTemplate: both, enquiryTemplate: both,
+    }),
+  });
+  const { business: b } = await callServer('get_catalog', {}, answer);
+  return {
+    whatsapp_number: b.whatsappNumber, phone_number: b.phoneNumber,
+    hours_en: b.hours.en, hours_ta: b.hours.ta,
+    location_en: b.location.en, location_ta: b.location.ta,
+    delivery_en: b.delivery.en, delivery_ta: b.delivery.ta,
+    story_en: b.story.en, story_ta: b.story.ta,
+    order_template_en: b.orderTemplate.en, order_template_ta: b.orderTemplate.ta,
+    enquiry_template_en: b.enquiryTemplate.en, enquiry_template_ta: b.enquiryTemplate.ta,
+  };
+}
+
+export const saveBusiness = (details: Business) =>
+  callServer('admin_save_business', { details }, z.unknown());
+
 /** The name comes from the content, so a file that already exists is the same file. */
 export async function uploadPhoto(fileName: string, photo: Blob): Promise<void> {
   const { error } = await client.storage.from('photos').upload(fileName, photo, {
@@ -115,7 +154,7 @@ export async function uploadPhoto(fileName: string, photo: Blob): Promise<void> 
 /** The database decides who is an admin; this asks it with a small request. */
 export async function isAdmin(): Promise<boolean> {
   try {
-    await callServer('admin_list_imports', {}, z.unknown());
+    await listImports();
     return true;
   } catch (error) {
     if (error instanceof ApiError && error.code === 'NOT_ALLOWED') return false;
