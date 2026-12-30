@@ -22,6 +22,16 @@ export const en = {
   askAvailability: 'Ask about availability',
   productGone: 'This product is no longer in the shop.',
   back: 'Back to the shop',
+  size: 'Size',
+  colour: 'Colour',
+  chooseSize: 'Choose a size',
+  chooseColour: 'Choose a colour',
+  description: 'Description',
+  fabric: 'Fabric',
+  care: 'Care',
+  mrp: 'MRP',
+  photoPosition: 'Photo {number} of {total}',
+  confirmOnWhatsApp: 'Price and availability will be confirmed on WhatsApp.',
 };
 
 export type Words = Record<keyof typeof en, string>;
