@@ -38,7 +38,9 @@ test('the first start online downloads and saves the catalog', async () => {
   const store = phone.open();
   expect(store.getState()).toMatchObject({ phase: 'starting', catalog: null });
   await store.start();
-  expect(store.getState()).toEqual({ catalog: testCatalog('r1'), phase: 'ready', refreshing: false, offline: false });
+  expect(store.getState()).toEqual({
+    catalog: testCatalog('r1'), phase: 'ready', refreshing: false, offline: false, release: app,
+  });
   expect(phone.savedRevision()).toBe('r1');
 });
 
@@ -134,6 +136,14 @@ test('a phone that cannot save or read still shows the catalog', async () => {
   const store = phone.open();
   await store.start();
   expect(store.getState()).toMatchObject({ phase: 'ready', offline: false, catalog: { revision: 'r1' } });
+});
+
+test('an app too old for the new catalog still learns that it must update', async () => {
+  const phone = setUp();
+  phone.server.getCatalog.mockRejectedValue(new ApiError('invalid', 'Unexpected catalog format'));
+  const store = phone.open();
+  await store.start();
+  expect(store.getState()).toMatchObject({ phase: 'unavailable', release: app });
 });
 
 test('listeners hear about changes until they leave', async () => {

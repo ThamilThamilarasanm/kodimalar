@@ -55,7 +55,7 @@ const page = () => (
   </LanguageProvider>
 );
 const show = (change: Partial<Product> = {}, offline = false) => {
-  mockState = { catalog: catalogWith([{ ...kurti, ...change }]), phase: 'ready', refreshing: false, offline };
+  mockState = { catalog: catalogWith([{ ...kurti, ...change }]), phase: 'ready', refreshing: false, offline, release: null };
 };
 const open = (change?: Partial<Product>, offline?: boolean) => {
   show(change, offline);

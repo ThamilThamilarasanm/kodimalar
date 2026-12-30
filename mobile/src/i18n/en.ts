@@ -41,6 +41,11 @@ export const en = {
   privacy: 'Privacy policy',
   linkFailed: 'The page could not be opened: {link}',
   version: 'Version {version}',
+  updateTitle: 'Please update the app',
+  updateNeeded: 'This version no longer works. Update the app to see our products, or contact us directly.',
+  updateNow: 'Update now',
+  updateAvailable: 'A new version of the app is ready.',
+  notNow: 'Not now',
 };
 
 export type Words = Record<keyof typeof en, string>;

@@ -13,6 +13,7 @@ import { ProductCard } from '../components/ProductCard';
 import { SearchBox } from '../components/SearchBox';
 import { useLanguage } from '../i18n/LanguageProvider';
 import type { CatalogStackParams } from '../navigation/types';
+import { UpdateNotice } from '../update/UpdateNotice';
 import { color, productImageAspectRatio, radius, space } from '../theme';
 
 export function CatalogScreen({ navigation }: NativeStackScreenProps<CatalogStackParams, 'Catalog'>) {
@@ -70,6 +71,7 @@ export function CatalogScreen({ navigation }: NativeStackScreenProps<CatalogStac
             </View>
             <LanguageSwitch />
           </View>
+          <UpdateNotice />
           {offline && catalog && (
             <AppText accessibilityRole="alert" style={styles.notice}>{words.offlineNotice}</AppText>
           )}

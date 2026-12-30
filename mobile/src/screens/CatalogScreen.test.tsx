@@ -32,7 +32,7 @@ const catalog = {
 
 const Stack = createNativeStackNavigator<CatalogStackParams>();
 const open = (change: Partial<CatalogState> = {}) => {
-  mockState = { catalog, phase: 'ready', refreshing: false, offline: false, ...change };
+  mockState = { catalog, phase: 'ready', refreshing: false, offline: false, release: null, ...change };
   return render(
     <LanguageProvider>
       <NavigationContainer>
