@@ -49,11 +49,38 @@ button:disabled { opacity: 0.6; cursor: default; }
 .qr { width: 220px; justify-self: center; background: #fff; }
 
 .top {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: var(--space-xs) var(--space-md);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  padding: var(--space-xs) var(--space-md) 0;
   border-bottom: 1px solid var(--color-line); background: var(--color-surface);
 }
 .page { display: grid; gap: var(--space-md); max-width: 1120px; margin: 0 auto; padding: var(--space-md); }
+
+.page[hidden] { display: none; }
+.top nav { display: flex; flex-basis: 100%; gap: var(--space-md); overflow-x: auto; }
+.top nav a {
+  display: grid; align-items: center; min-height: var(--size-touch-min);
+  border-bottom: 3px solid transparent; color: var(--color-text); font-weight: 600; text-decoration: none;
+}
+.top nav a[aria-current] { border-color: var(--color-primary); color: var(--color-primary); }
+
+.steps, .bullets { margin: 0; padding-left: var(--space-lg); }
+.bullets { list-style: disc; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.panel, .page section { display: grid; gap: var(--space-md); }
+.panel { padding: var(--space-md); border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
+.panel input { padding: var(--space-xs); }
+h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+.check { display: flex; align-items: center; gap: var(--space-sm); min-height: var(--size-touch-min); }
+.check input { width: 24px; min-height: 24px; flex: none; }
+.changes { display: grid; gap: var(--space-xs); }
+.changes li { padding: var(--space-sm); border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); overflow-wrap: anywhere; }
+dl, dd { margin: 0; }
+dt { color: var(--color-text-muted); font-size: 0.875rem; }
+ins { font-weight: 600; text-decoration: none; }
+table { width: 100%; border-collapse: collapse; background: var(--color-surface); }
+th, td { padding: var(--space-xs); border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }
+td { overflow-wrap: anywhere; }
+td:nth-child(2) { overflow-wrap: normal; }
 
 .filters { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-sm); }
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-sm); }

@@ -927,9 +927,9 @@ Build `photos.ts` from section 5.5. Test it in a real browser with Vitest's brow
 
 **Done when**
 - [ ] A changed price is published and appears in the app.
-- [ ] A file with three errors lists all three and changes nothing.
-- [ ] Double-clicking Publish, or retrying after going offline, applies the import once.
-- [ ] Export, then upload, shows every product unchanged, including Tamil.
+- [x] A file with three errors lists all three and changes nothing.
+- [x] Double-clicking Publish, or retrying after going offline, applies the import once.
+- [x] Export, then upload, shows every product unchanged, including Tamil.
 
 ### Task 3.7 History and business details
 
