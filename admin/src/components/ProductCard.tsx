@@ -37,7 +37,7 @@ export function ProductCard({ product, onSave }: {
     const price = parsePrice(text);
     if (price === null) {
       setResult({ ok: false, text: 'Write a whole number, such as 1499, without ₹ or commas.' });
-    } else if (await save({ price }, `Price changed to ${rupees.format(price)}.`)) {
+    } else if (await save({ price }, `${product.name_en}: price changed to ${rupees.format(price)}.`)) {
       setEditingPrice(false);
     }
   };
@@ -55,7 +55,7 @@ export function ProductCard({ product, onSave }: {
           <strong className="price">{rupees.format(product.price)}</strong>{' '}
           {product.mrp && <span className="muted">MRP {rupees.format(product.mrp)}</span>}
         </p>
-        <p className={`badge ${status === 'Available' ? 'available' : ''}`}>{status}</p>
+        <p>Status: <strong className={status === 'Available' ? 'available' : 'unavailable'}>{status}</strong></p>
       </div>
       <div className="actions">
         <button
@@ -63,7 +63,7 @@ export function ProductCard({ product, onSave }: {
           disabled={busy}
           onClick={() => void save(
             { available: !product.available },
-            product.available ? 'Marked sold out.' : 'Marked available.',
+            `${product.name_en} is now ${product.available ? 'sold out' : 'available'}.`,
           )}
         >
           {busy ? 'Saving…' : product.available ? 'Mark sold out' : 'Mark available'}

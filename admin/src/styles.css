@@ -101,11 +101,9 @@ legend { padding: 0 0 var(--space-xs); font-size: 1.125rem; font-weight: 700; }
   display: grid; place-items: center; height: 96px; border-radius: var(--space-xs);
   background: var(--color-tint); color: var(--color-text-muted); font-size: 0.875rem; text-align: center;
 }
-.badge {
-  display: inline-block; padding: 0 var(--space-sm); border-radius: var(--radius-pill);
-  background: var(--color-tint); color: var(--color-primary); font-size: 0.875rem; font-weight: 600;
-}
-.badge.available { background: var(--color-secondary); color: var(--color-on-secondary); }
+/* Plain text on purpose: a coloured pill was mistaken for a button. */
+.available { color: var(--color-success); }
+.unavailable { color: var(--color-error); }
 .actions, .card > .message { grid-column: 1 / -1; }
 .actions { display: grid; }
 .price-form { display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-xs); align-items: end; margin-top: var(--space-xs); }

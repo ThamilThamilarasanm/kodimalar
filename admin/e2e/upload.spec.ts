@@ -115,7 +115,7 @@ test('a changed price is shown before publishing, and a quick edit is not undone
   // Meanwhile it is marked sold out, so this preview is out of date.
   await page.getByRole('link', { name: 'Products' }).click();
   await page.getByRole('listitem', { name: /SAR-901/ }).getByRole('button', { name: 'Mark sold out' }).click();
-  await expect(page.getByText('Marked sold out.')).toBeVisible();
+  await expect(page.getByText('Test SAR-901 is now sold out.')).toBeVisible();
   await page.getByRole('link', { name: 'Upload' }).click();
   await publish(page).click();
   await expect(page.getByRole('alert')).toContainText('Someone changed the catalog');
