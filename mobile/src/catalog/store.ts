@@ -7,6 +7,7 @@ export type CatalogState = {
   phase: 'starting' | 'ready' | 'unavailable'; // unavailable: nothing saved, no connection
   refreshing: boolean;
   offline: boolean; // the last refresh failed
+  release: Status['app'] | null; // which app versions still work; null until the server has answered
 };
 
 type Server = { getStatus(): Promise<Status>; getCatalog(): Promise<Catalog> };
@@ -15,7 +16,7 @@ type Storage = { getItem(key: string): Promise<string | null>; setItem(key: stri
 export const storageKey = 'catalog';
 
 export function createCatalogStore(server: Server, storage: Storage) {
-  let state: CatalogState = { catalog: null, phase: 'starting', refreshing: false, offline: false };
+  let state: CatalogState = { catalog: null, phase: 'starting', refreshing: false, offline: false, release: null };
   let running: Promise<void> | null = null;
   let started: Promise<void> | null = null;
   const listeners = new Set<() => void>();
@@ -37,7 +38,9 @@ export function createCatalogStore(server: Server, storage: Storage) {
   const download = async () => {
     update({ refreshing: true });
     try {
-      const { revision } = await server.getStatus();
+      const { revision, app } = await server.getStatus();
+      // Before the download: a very old app may not understand the new catalog, but must say so.
+      update({ release: app ?? null });
       if (state.catalog?.revision !== revision) {
         const catalog = await server.getCatalog(); // refuses anything that is not a complete catalog
         // With a full phone the new catalog still shows; only saving it has to wait.
