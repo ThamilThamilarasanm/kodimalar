@@ -1,6 +1,6 @@
 # Kodimalar implementation plan
 
-Version 3, 30 December 2026. The backend now uses Supabase, and Git commit rules were added. Earlier versions are in the Git history. [Appendix A](#appendix-a-review-changes) shows how each architecture review point is still covered.
+Version 4, 30 December 2026. Development uses Supabase only; the choice of our own web address moved to Phase 5. Earlier versions are in the Git history. [Appendix A](#appendix-a-review-changes) shows how each architecture review point is still covered.
 
 | Document | Decides |
 |---|---|
@@ -17,7 +17,7 @@ Version 3, 30 December 2026. The backend now uses Supabase, and Git commit rules
 5. If a step does not work as written, or documents disagree, ask before inventing a different approach.
 6. Commands use **PowerShell** and start from the project root unless a `cd` is shown.
 
-**Contents:** [1 Decisions](#1-decisions) · [2 Architecture](#2-architecture) · [3 Database](#3-database) · [4 Public API](#4-public-api) · [5 Catalog changes](#5-catalog-changes) · [Phase 0 Setup](#phase-0-setup) · [Phase 1 Thin version](#phase-1-thin-version-end-to-end) · [Phase 2 Database](#phase-2-database-and-gateway) · [Phase 3 Admin](#phase-3-admin-page) · [Phase 4 App](#phase-4-android-app) · [Phase 5 Release](#phase-5-release) · [Running the service](#running-the-service) · [Acceptance](#acceptance-test-script) · [Troubleshooting](#troubleshooting)
+**Contents:** [1 Decisions](#1-decisions) · [2 Architecture](#2-architecture) · [3 Database](#3-database) · [4 Public API](#4-public-api) · [5 Catalog changes](#5-catalog-changes) · [Phase 0 Setup](#phase-0-setup) · [Phase 1 Thin version](#phase-1-thin-version-end-to-end) · [Phase 2 Database](#phase-2-database) · [Phase 3 Admin](#phase-3-admin-page) · [Phase 4 App](#phase-4-android-app) · [Phase 5 Release](#phase-5-release) · [Running the service](#running-the-service) · [Acceptance](#acceptance-test-script) · [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -30,7 +30,7 @@ Version 3, 30 December 2026. The backend now uses Supabase, and Git commit rules
 | Prices | One price per product, for all sizes |
 | Tamil text | Product names and descriptions only. Fabric, colour and care appear as typed |
 | Distribution | Google Play Store. APK files are for testing only |
-| Backend | Supabase, so a real Android phone can be tested from anywhere without running a server |
+| Backend | Supabase only during development, so a real Android phone can be tested from anywhere without running a server |
 | Selling out | A quick switch in the admin page, without uploading a CSV |
 | Catalog loading | The app downloads the whole catalog at once |
 | Git | Small atomic commits throughout |
@@ -40,7 +40,7 @@ Version 3, 30 December 2026. The backend now uses Supabase, and Git commit rules
 | # | Question | Default | Needed by |
 |---|---|---|---|
 | Q1 | Who may use the admin page, and which email addresses? | One owner account; more can be added with equal rights | Task 3.1 |
-| Q2 | Which domain name? | Must be bought; testing works without it | Task 5.1 |
+| Q2 | Which domain name, and Supabase custom domain or Cloudflare in front of Supabase? | Must be bought; testing works without it | Task 5.1 |
 | Q3 | Is a paid Supabase plan approved for the live service? | Yes, from launch only | Task 5.1 |
 | Q4 | Personal or organisation Google Play account? | Personal | Task 0.4 |
 | Q5 | Is `com.kodimalar.app` the final package ID? It can never change after publishing | Yes | Task 5.6 |
@@ -55,7 +55,7 @@ Version 3, 30 December 2026. The backend now uses Supabase, and Git commit rules
 | Business rules | SQL functions in the database | Every change is one transaction, whoever calls it |
 | Photos | Supabase Storage | |
 | Staff sign-in | Supabase Auth: password plus authenticator app code | Two steps, without writing our own password code |
-| Gateway | Two small Cloudflare Workers | Permanent addresses that we control; see section 2.1 |
+| Own web address | Decided in task 5.1 | Needed for launch, not for development; see section 2.1 |
 | Admin page | React, Vite and TypeScript | Same language and component style as the app |
 | CSV / photos | `papaparse` / the browser's own image tools | Supabase functions [cannot run `sharp`](https://supabase.com/docs/guides/functions/examples/image-manipulation), so photos are prepared in the browser |
 | App | Expo, strict TypeScript, React Navigation | SDK 58 was the stable release when checked, and SDK 59 was in beta. Task 1.3 picks one; do not upgrade during the project |
@@ -63,8 +63,8 @@ Version 3, 30 December 2026. The backend now uses Supabase, and Git commit rules
 | App photos | `expo-image` | Keeps viewed photos on the phone |
 | App fixes | Expo EAS Update | Delivers JavaScript fixes without a new install |
 | Crash reports | Sentry, crash data only | We learn about failures without waiting for complaints |
-| Tests | Vitest (database, gateway, admin), `jest-expo` (app), GitHub Actions | |
-| Tools | Node.js 24 LTS; Supabase CLI; Wrangler; Docker for local database tests | |
+| Tests | Vitest (database, admin), `jest-expo` (app), GitHub Actions | |
+| Tools | Node.js LTS (version 26 is installed); Supabase CLI; Docker for local database tests | |
 
 Use the latest stable package versions when installing, commit lock files, and follow the documentation for the installed version.
 
@@ -76,7 +76,7 @@ Pinch-to-zoom photos, themed Android icon, history paging, a public web catalog 
 
 | Risk | Response |
 |---|---|
-| Access to `supabase.co` was [blocked by some Indian providers](https://supabase.com/blog/navigating-regional-network-blocks) from 24 February to 3 March 2026 | Phones and staff use only our gateway addresses, never `supabase.co` |
+| Access to `supabase.co` was [blocked by some Indian providers](https://supabase.com/blog/navigating-regional-network-blocks) from 24 February to 3 March 2026 | The Play Store app and live admin page use our own address, never `supabase.co`. All app server calls are in one file, so the address is easy to change |
 | Free Supabase projects are reported to pause after about a week without use, and have no automatic backups | Fine for development. The live project uses a paid plan |
 | Depending on one provider | The app knows only our API. The database is standard PostgreSQL and we keep our own backups |
 | Play Store approval takes time. New personal accounts must run a closed test with at least 12 people for 14 days in a row | Create the account in Phase 0 and recruit testers early |
@@ -88,36 +88,43 @@ Pinch-to-zoom photos, themed Android icon, history paging, a public web catalog 
 ## 2. Architecture
 
 ```text
- Customer phone                                      Supabase project
-+---------------+     +---------------------+     +---------------------+
-| Android app   |---->| api gateway         |---->| get_status()        |
-| saved catalog |     | (Cloudflare Worker) |     | get_catalog()       |
-+------+--------+     +---------------------+     | PostgreSQL          |
-       | wa.me                                    |                     |
-       v                                          | Storage: photos     |
-   WhatsApp                                       |                     |
-                      +---------------------+     | Auth: staff only    |
- Business user ------>| admin page + proxy  |---->| admin_* functions   |
- (browser)            | (Cloudflare Worker) |     |                     |
-                      +---------------------+     +---------------------+
+ Customer phone                            Supabase project
++---------------+                       +-----------------------+
+| Android app   |---------------------->| get_status()          |
+| saved catalog |                       | get_catalog()         |
++------+--------+                       | PostgreSQL            |
+       | wa.me                          |                       |
+       v                                | Storage: photos       |
+   WhatsApp                             |                       |
+                                        | Auth: staff only      |
+ Business user ---- admin page -------->| admin_* functions     |
+ (browser)                              +-----------------------+
+
+ At launch, our own address sits in front of Supabase (task 5.1).
 ```
 
 - The app only reads, through two functions. It has no other access.
 - All changes go through `admin_*` database functions, which check the user every time.
 - The browser checks CSV files and prepares photos. **The database never trusts it** and checks again.
 
-### 2.1 Why there is a gateway
+### 2.1 Our own address at launch
 
-An installed app keeps calling the address it was built with. If that address were `something.supabase.co`, a block or a change of provider would break every phone. The gateway gives us our own address, hides Supabase's response format, adds the app version settings, and serves the privacy page. It stays small: no business rules.
+An installed app keeps calling the address it was built with. If that were `something.supabase.co`, a block or a change of project would break every phone. Before the first Play Store build we therefore put our own address in front of Supabase.
+
+That address must keep **the same paths as Supabase**, so moving to it changes only settings, not code. To make this work:
+
+- Only `mobile/src/api/client.ts` and `admin/src/supabase.ts` know the server address and paths.
+- The address comes from settings, never from code.
+- Build rules stop a production app that points to `supabase.co` (task 1.4).
 
 ### 2.2 Environments
 
 | | Local | Development | Production |
 |---|---|---|---|
 | Used for | Automated database tests | Daily work, phone tests, preview app | Real customers |
-| Supabase | Docker on the PC | Project `kodimalar-dev`, free plan | Project `kodimalar-prod`, paid plan |
-| Gateway | `wrangler dev` | `kodimalar-api-dev...workers.dev` | `api.<domain>` |
-| Admin page | `npm run dev` | `kodimalar-admin-dev...workers.dev` | `admin.<domain>` |
+| Supabase | Docker on the PC | Project `kodimalar-dev` in Mumbai, free plan | Project `kodimalar-prod`, paid plan |
+| API address | `127.0.0.1` | `<project>.supabase.co` | `api.<domain>` |
+| Admin page | | `npm run dev` on the PC | `admin.<domain>` |
 | App | | Expo Go and `com.kodimalar.app.preview` (APK) | `com.kodimalar.app` (Play Store) |
 | Data | Test rows | Sample products | Real products only |
 
@@ -133,16 +140,13 @@ An installed app keeps calling the address it was built with. If that address we
 ├── brand/                    exists; source for logos, fonts and tokens
 ├── docs/
 ├── sample-data/              products.csv, images/, IMAGE_SOURCES.md
-├── scripts/                  sync-brand.ps1, clean-photos.ts
+├── scripts/                  sync-brand.ps1, check-api.ts, clean-photos.ts
 ├── supabase/
 │   ├── config.toml
 │   ├── migrations/           all database changes
 │   └── seed.sql              test rows for the local database only
 ├── db-tests/                 tests of database functions and access rules
-├── gateway/                  src/index.ts, wrangler.jsonc, test/
 ├── admin/
-│   ├── worker/index.ts       serves the page and forwards /sb/*
-│   ├── wrangler.jsonc
 │   └── src/
 │       ├── importer/         csv.ts, rowSchema.ts, photos.ts, export.ts
 │       ├── pages/  components/
@@ -177,7 +181,7 @@ The repository already exists, with `main` as its main branch.
 | `test`, `refactor` | Tests only; restructuring without behaviour change |
 | `docs`, `chore`, `ci` | Documents; tools and packages; automation |
 
-Areas: `db`, `gateway`, `admin`, `app`, `brand`, `plan`.
+Areas: `db`, `admin`, `app`, `brand`, `plan`.
 
 Example for task 2.3:
 
@@ -197,7 +201,7 @@ feat(db): apply imports in one transaction
 - Every database write that customers can see must lock and change the catalog revision (section 3.2).
 - No colours, sizes or customer-facing text typed directly into screens.
 - API changes may add fields but never remove or rename them, because older apps stay installed.
-- The Supabase **secret** key and database passwords never appear in `mobile/`, `admin/`, `gateway/` or Git. The **publishable** key is designed to be public.
+- The Supabase **secret** key and database passwords never appear in `mobile/`, `admin/` or Git. The **publishable** key is designed to be public.
 
 ---
 
@@ -278,6 +282,15 @@ CREATE TABLE public.catalog_state (
   revision uuid NOT NULL DEFAULT gen_random_uuid()
 );
 INSERT INTO public.catalog_state DEFAULT VALUES;
+
+CREATE TABLE public.app_release (          -- changed by the developer only
+  id             smallint PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  min_version    text NOT NULL DEFAULT '1.0.0',
+  latest_version text NOT NULL DEFAULT '1.0.0',
+  update_url     text NOT NULL
+    DEFAULT 'https://play.google.com/store/apps/details?id=com.kodimalar.app'
+);
+INSERT INTO public.app_release DEFAULT VALUES;
 
 CREATE TABLE public.admin_users (
   user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE
@@ -363,16 +376,15 @@ It is a random ID, not a counter. After a restore, a counter could reuse an old 
 
 ## 4. Public API
 
-The gateway provides these addresses. The app must use nothing else.
+The app must use nothing else. Every request sends the publishable key in the `apikey` header.
 
-| Request | Gateway action |
+| Request | Returns |
 |---|---|
-| `GET /health` | Calls `get_status()`; returns `{"status":"ok"}`, or 503 |
-| `GET /v1/status` | `get_status()` plus app version settings |
-| `GET /v1/catalog` | `get_catalog()`, passed through without reading it |
-| `GET /images/<hash>-thumb.webp`, `-large.webp` | The file from the `photos` bucket |
-| `GET /privacy` | Privacy policy page, required by the Play Store |
-| Anything else | 404 |
+| `GET /rest/v1/rpc/get_status` | `Status`: a small check made often |
+| `GET /rest/v1/rpc/get_catalog` | `Catalog`: everything the app shows |
+| `GET /storage/v1/object/public/photos/<file name>` | A photo |
+
+Both functions must be marked `STABLE`, or Supabase will not allow `GET`.
 
 ```ts
 type Localized = { en: string; ta: string | null };
@@ -413,12 +425,10 @@ type Product = {
 
 **Rules**
 - `get_catalog()` builds the whole response in **one SQL statement**, so the revision always matches the content.
-- Photo addresses are paths such as `/images/abc-thumb.webp`. The app adds the gateway address.
-- App versions come from the gateway settings `MIN_APP_VERSION`, `LATEST_APP_VERSION` and `APP_UPDATE_URL`, controlled by the developer. They are not in the admin page, because a mistake could lock out every customer.
-- JSON uses `Cache-Control: no-store`. Photos use `public, max-age=31536000, immutable`, because a changed photo gets a new address.
-- Accept a photo name only if it matches `^[0-9a-f]{64}-(thumb|large)\.webp$`.
-- Errors always look like `{ "error": { "code": "NOT_FOUND", "message": "..." } }`. Never pass on Supabase's error text.
-- The free Worker plan allows [10 ms of processing per request](https://developers.cloudflare.com/workers/platform/limits). Pass large responses through; do not parse them.
+- `thumb` and `large` are file names such as `abc-thumb.webp`. The app adds the address and path.
+- App versions come from the `app_release` table, changed by the developer. They are not in the admin page, because a mistake could lock out every customer.
+- Upload photos with a cache time of one year, because a changed photo gets a new name.
+- The app never shows Supabase error text to customers.
 
 **Size budget:** at most 300 KB compressed with 500 realistic products in both languages. If the business approaches this, reconsider paging before adding more products.
 
@@ -577,24 +587,23 @@ export const restoreCell = (v: string) => (/^'+[=+\-@\t\r]/.test(v) ? v.slice(1)
 
 ### Task 0.1 Install tools
 
-Git is already installed. Node.js and Docker were not found on this PC. It has 16 GB of memory and a 4-core processor, which is enough.
+Git, GitHub CLI, Node.js 26 and the Supabase CLI are installed. Docker is needed from Phase 2, for database tests only. This PC has 16 GB of memory and a 4-core processor, which is enough.
 
 1. Open PowerShell **as administrator**:
 
    ```powershell
-   winget install --id OpenJS.NodeJS.24 -e
    winget install --id Microsoft.VisualStudioCode -e
    wsl --install --no-distribution
    winget install --id Docker.DockerDesktop -e
    ```
 
-   If an ID is not found, run `winget search <name>` or use the product's official website. Docker is needed from Phase 2, for database tests only.
+   If an ID is not found, run `winget search <name>` or use the product's official website.
 2. Restart. Open Docker Desktop, check that its licence suits the business, accept, and wait until the engine is running.
-3. If PowerShell blocks `npm`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+3. If PowerShell blocks `npm`, use `npm.cmd` and `npx.cmd`, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 4. On the phone, install **Expo Go** and WhatsApp.
 
 **Done when**
-- [ ] `git --version`, `node --version` (v24) and `docker compose version` print versions.
+- [ ] `git --version`, `node --version` and `docker compose version` print versions.
 - [ ] `docker run --rm hello-world` prints a welcome message.
 
 ### Task 0.2 Online repository
@@ -627,7 +636,7 @@ Skip a destination whose project does not exist yet. Always edit `brand/` and re
 
 These depend on other companies or people. Start now; they do not block development.
 
-- [ ] Create free accounts for Supabase, Cloudflare and Expo, with two-step sign-in. They should belong to the business, not to a developer.
+- [ ] Turn on two-step sign-in for Supabase and GitHub, and create a free Expo account. They should belong to the business, not to a developer.
 - [ ] Read the current [Google Play testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en-IN) and decide Q4. An organisation account needs a D-U-N-S number; guides say it is generally exempt from the 12-tester rule, so confirm this with Google.
 - [ ] Create the Play Console account and finish identity checks.
 - [ ] List at least 15 people with Android phones and Google accounts who agree to test for 14 days. This allows for people dropping out.
@@ -641,16 +650,15 @@ These depend on other companies or people. Start now; they do not block developm
 
 ## Phase 1: Thin version, end to end
 
-The goal is to prove the riskiest connections early: an installed app on mobile data, through our gateway, to Supabase. Keep it plain; no styling or CSV yet. Build it as the real project, because later tasks extend it.
+The goal is to prove the riskiest connections early: an installed app on mobile data, talking to Supabase. Keep it plain; no styling or CSV yet. Build it as the real project, because later tasks extend it.
 
 ### Task 1.1 Supabase project and schema
 
-1. In Supabase, create the project `kodimalar-dev` in the Mumbai region, if offered. Save its database password in a password manager.
+1. The project `kodimalar-dev` exists in Mumbai. Its database password is in the root `.env` file, which Git ignores; also keep it in a password manager.
 2. In the project root:
 
    ```powershell
-   npm init -y
-   npm install -D supabase typescript tsx vitest pg @types/node @types/pg
+   npm install -D typescript tsx vitest pg @types/node @types/pg
    npx supabase init
    npx supabase login
    npx supabase link --project-ref <dev project ref>
@@ -658,8 +666,6 @@ The goal is to prove the riskiest connections early: an installed app on mobile 
    npx supabase migration new seed_reference_data
    npx supabase migration new access_rules
    ```
-
-   Set `"private": true` in `package.json`.
 3. Fill in the migrations from section 3. Create `get_status()` and `get_catalog()` in a fourth migration, in the final format from section 4. Close access **before** adding any function.
 4. Preview and apply to the development project:
 
@@ -675,23 +681,22 @@ The goal is to prove the riskiest connections early: an installed app on mobile 
 - [ ] Reading `products` directly with the same key is refused.
 - [ ] Supabase's security advisor shows no unexplained warnings.
 
-### Task 1.2 Gateway
+### Task 1.2 API check
 
-1. Create it with Cloudflare's current Worker starter for TypeScript, in `gateway/`, without a framework.
-2. In `wrangler.jsonc`, define `dev` and `production` environments, each with `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `MIN_APP_VERSION`, `LATEST_APP_VERSION` (`1.0.0` for now) and `APP_UPDATE_URL` (`https://play.google.com/store/apps/details?id=com.kodimalar.app`). None of these are secret.
-3. Build all addresses from section 4. `/privacy` can be a short draft.
-4. Call Supabase with the publishable key in the `apikey` header and a time limit of 10 seconds.
-5. Deploy: `npx wrangler deploy --env dev`.
+Create `scripts/check-api.ts`. It reads the address and publishable key from settings, and checks that:
 
-**Tests:** each address with a fake Supabase; unknown address gives 404; bad photo names never reach Supabase; Supabase errors and timeouts give our own error format; `POST` is refused.
+- `get_status` and `get_catalog` answer, and their revisions match;
+- the catalog has the format from section 4;
+- reading `products` directly, and calling an `admin_*` function if one exists, are refused.
+
+It prints one line per check and fails if any is wrong. Use it after every database release.
 
 **Done when**
-- [ ] `https://<gateway-dev>/v1/catalog` opens on a phone using mobile data.
-- [ ] It also opens using a second mobile provider, for example both Jio and Airtel.
+- [ ] It passes against `kodimalar-dev`, and fails when given a wrong address.
 
 ### Task 1.3 App project
 
-1. In the [Expo documentation](https://docs.expo.dev), choose the newest **stable** SDK that supports Node.js 24 and meets Google Play's current target API requirement. Record the choice here: `SDK ____`.
+1. In the [Expo documentation](https://docs.expo.dev), choose the newest **stable** SDK that supports the installed Node.js version and meets Google Play's current target API requirement. Record the choice here: `SDK ____`.
 2. Create the project:
 
    ```powershell
@@ -705,7 +710,7 @@ The goal is to prove the riskiest connections early: an installed app on mobile 
 
    If the created project uses a different SDK from your choice, recreate it with the template for the chosen SDK. If the tool created its own `.git` folder inside `mobile`, remove that folder, because this project has one repository.
 3. If the Play Store version of Expo Go does not support this SDK, install the matching one from the link `npx expo start` offers.
-4. Create `mobile/.env` with `EXPO_PUBLIC_API_URL=https://<gateway-dev>`. Values starting with `EXPO_PUBLIC_` are visible to anyone with the app; never put a secret there. Do not add the Supabase address or key to the app.
+4. Create `mobile/.env` with `EXPO_PUBLIC_API_URL=https://<project ref>.supabase.co` and `EXPO_PUBLIC_API_KEY=<publishable key>`. Values starting with `EXPO_PUBLIC_` are visible to anyone with the app; never put a secret there. Do not add the Supabase library; two simple requests do not need it.
 5. Build one plain screen: product name, price, and a button that opens WhatsApp with the product code. Set your **own** number in the development database.
 
 **Testing on an Android phone:** run `npx expo start` and scan the code with Expo Go. The catalog comes from the internet, so no local server is needed. The phone and PC need the same Wi-Fi only for loading the app code; if that is a problem, use `npx expo start --tunnel`.
@@ -747,8 +752,8 @@ The goal is to prove the riskiest connections early: an installed app on mobile 
      }
    }
    ```
-4. Store `APP_VARIANT` and `EXPO_PUBLIC_API_URL` in the matching EAS environments, with plain-text visibility. Local `.env` files are for Expo Go only.
-5. Make `app.config.ts` stop with an error when `APP_VARIANT` is `production` and the address is missing, is not `https://`, or contains `workers.dev` or `supabase.co`. This prevents publishing an app tied to a test address.
+4. Store `APP_VARIANT`, `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_API_KEY` in the matching EAS environments, with plain-text visibility. Local `.env` files are for Expo Go only.
+5. Make `app.config.ts` stop with an error when `APP_VARIANT` is `production` and the address is missing, is not `https://`, or contains `supabase.co`. This prevents publishing an app tied to a test address.
 6. Build and install:
 
    ```powershell
@@ -762,6 +767,7 @@ The goal is to prove the riskiest connections early: an installed app on mobile 
 
 **Done when**
 - [ ] The installed app loads the product with Wi-Fi **off** and opens WhatsApp.
+- [ ] It also loads using a second mobile provider, for example both Jio and Airtel.
 - [ ] The changed word appears without installing a new APK.
 - [ ] A deliberate production configuration with the test address fails.
 
@@ -772,7 +778,6 @@ Create `.github/workflows/ci.yml`, running on every pull request and on `main`:
 | Job | Steps |
 |---|---|
 | Database | `npx supabase start`, database tests |
-| Gateway | `npm ci`, type check, tests |
 | Admin (from Phase 3) | `npm ci`, type check, tests, build |
 | App | `npm ci`, type check, tests, `npx expo-doctor` |
 
@@ -785,7 +790,7 @@ Run the jobs in parallel. Add a check that fails if a Supabase secret key (`sb_s
 
 ---
 
-## Phase 2: Database and gateway
+## Phase 2: Database
 
 ### Task 2.1 Database tests and access rules
 
@@ -849,7 +854,7 @@ Build `admin_list_products`, `admin_quick_edit`, `admin_save_business` and `admi
 
 **Done when**
 - [ ] All tests pass locally, and the migrations are applied to the development project.
-- [ ] With 500 generated products containing realistic text in both languages, the compressed catalog through the deployed gateway is at most 300 KB. Record the size here: `____ KB`. If it is higher, stop and ask.
+- [ ] With 500 generated products containing realistic text in both languages, the compressed catalog from the development project is at most 300 KB. Record the size here: `____ KB`. If it is higher, stop and ask.
 - [ ] The generated products are removed again.
 
 > **Gate 2:** show the owner the catalog on the phone, the passing tests, and a refused request from a non-admin.
@@ -861,17 +866,16 @@ Build `admin_list_products`, `admin_quick_edit`, `admin_save_business` and `admi
 ### Task 3.1 Project and sign-in
 
 1. Create `admin/` with Vite's React and TypeScript template. Add `@supabase/supabase-js`, `papaparse`, `zod` and a small router.
-2. Its Worker serves the built page and forwards `/sb/*` to Supabase. Forward only paths starting with `/auth/v1/`, `/rest/v1/rpc/admin_` and `/storage/v1/object/photos/`; return 404 for everything else.
-3. Create the Supabase client with the address `<page address>/sb` and the publishable key, so browsers never contact `supabase.co`. Prove sign-in, a function call and an upload all work this way before continuing. If the library does not support an address with a path, use a separate gateway address for it instead.
+2. Read the server address and publishable key from settings, in `supabase.ts` only. During development the page runs on the PC with `npm run dev` and uses `kodimalar-dev`.
+3. Do not use sign-in methods that redirect through another site, such as Google; they can expose the `supabase.co` address.
 4. Sign-in steps: email and password, then a code from an authenticator app. On first use, show the QR code to register the app. Without the second step, show nothing else.
 5. Create users in the Supabase dashboard, then add their ID to `admin_users` with SQL. Require at least 12 characters for passwords. Write the steps, including how to help a user who lost their phone, in `docs/OPERATIONS.md`.
 6. Keep the session in `sessionStorage`, so closing the browser signs out.
-7. Send these headers: a content security policy that allows only our own address (plus `blob:` for photo previews), `X-Frame-Options: DENY`, `Referrer-Policy: same-origin` and `X-Robots-Tag: noindex`.
+7. Prepare these headers for the live web host: a content security policy that allows only the page itself and the API address (plus `blob:` for photo previews), `X-Frame-Options: DENY`, `Referrer-Policy: same-origin` and `X-Robots-Tag: noindex`.
 
 **Done when**
 - [ ] A user without the second step, and a user not in `admin_users`, can see and change nothing.
-- [ ] The browser's network panel shows no request to `supabase.co`.
-- [ ] Forwarding refuses `/sb/rest/v1/products`.
+- [ ] Changing the address setting is enough to move the page to another server.
 
 ### Task 3.2 Layout
 
@@ -993,9 +997,9 @@ start:
   refresh()
 
 refresh():                       -- if one is already running, return that one
-  status = GET /v1/status
+  status = get_status
   if saved revision differs from status.revision:
-    catalog = GET /v1/catalog
+    catalog = get_catalog
     check its structure          -- before saving anything
     save it, then show it
   offline = false
@@ -1005,7 +1009,7 @@ refresh():                       -- if one is already running, return that one
 
 1. **A failed refresh must never delete or replace the saved catalog.** Saved data has no expiry date.
 2. Refresh on start, on pull-down, and when the app returns to the foreground after more than one minute.
-3. `getJson()` adds the gateway address, stops after 15 seconds, and reports whether the failure was the network, the server or an invalid response.
+3. `getJson()` adds the server address and key, stops after 15 seconds, and reports whether the failure was the network, the server or an invalid response.
 4. Show the offline notice only when a refresh failed and saved data is shown. Show a full-screen retry when there is no data.
 5. Photos already viewed stay on the phone. Others show the brand placeholder offline. Do not download every photo in advance, because that uses customers' mobile data.
 
@@ -1122,7 +1126,7 @@ These must be in the first public release, because an installed app cannot gain 
 
 **Done when**
 - [ ] A deliberate crash in the preview app appears in Sentry with readable file names, and contains no personal data.
-- [ ] Raising `MIN_APP_VERSION` on the development gateway shows the update screen.
+- [ ] Raising `min_version` in the development `app_release` table shows the update screen.
 
 ### Task 4.10 Quality pass
 
@@ -1143,15 +1147,27 @@ These must be in the first public release, because an installed app cannot gain 
 
 Needs answers to Q2 and Q3, and the owner's approval of the current costs.
 
-1. Buy the domain, add it to Cloudflare, and turn on two-step sign-in everywhere.
-2. Create the Supabase project `kodimalar-prod` in the same region as development, on a paid plan. Check first how the plan bills several projects; keeping `kodimalar-dev` in a separate free organisation may avoid extra cost.
+1. Buy the domain and turn on two-step sign-in for it.
+2. Create the Supabase project `kodimalar-prod` in Mumbai, on a paid plan. Check first how the plan bills several projects; keeping `kodimalar-dev` in a separate free organisation may avoid extra cost.
 3. Apply every dashboard setting listed in `docs/OPERATIONS.md`, starting with sign-ups **off**.
-4. Fill in the `production` settings of both Workers, and give them the addresses `api.<domain>` and `admin.<domain>`. Turn off their `workers.dev` addresses.
-5. Add a Cloudflare rate limit of about 300 requests a minute per address on `api.<domain>`. Mobile customers often share an address, so do not set it low. Do not turn on browser challenges there; the app cannot complete them.
+4. Choose how to provide `api.<domain>`:
+
+   | | Supabase custom domain | Cloudflare Worker |
+   |---|---|---|
+   | Extra cost when checked | About US$10 a month | Free plan, up to 100,000 requests a day |
+   | Extra code | None | A small forwarder using the same paths |
+   | If a block targets Supabase's network, not only its name | May still fail | Phones contact only Cloudflare |
+   | Changing backend later | Tied to Supabase | Can point elsewhere |
+
+   Recommended: the Cloudflare Worker, if someone can maintain it; otherwise the custom domain. A Worker must forward only the paths the app and admin page use, and pass responses through without reading them.
+5. Choose a static web host for `admin.<domain>` and `/privacy`, because Supabase does not serve web pages. Cloudflare can do both jobs.
+6. If the address supports rate limits, allow about 300 requests a minute per address. Mobile customers often share an address. Do not use browser challenges; the app cannot complete them.
 
 **Done when**
 - [ ] Production has different keys and passwords from development.
 - [ ] Changing a product in development does not affect production.
+- [ ] `check-api.ts` passes against `https://api.<domain>`.
+- [ ] The production admin page makes no request to `supabase.co`.
 
 ### Task 5.2 Production deployment
 
@@ -1161,16 +1177,16 @@ Needs answers to Q2 and Q3, and the owner's approval of the current costs.
    run all automated checks
    run the backup workflow
    supabase db push --dry-run, then db push
-   deploy the gateway, then the admin page
-   check https://api.<domain>/health
+   deploy the admin page, and the Worker if one is used
+   run check-api.ts against https://api.<domain>
    ```
 2. Keep the production password and tokens as secrets in a protected GitHub environment. If the GitHub plan supports it, require the owner's approval.
-3. Migrations must work with the previous version of the code: add first, and remove old columns only in a later release. Then a faulty Worker can be rolled back without touching the database.
+3. Migrations must work with the previous version of the code: add first, and remove old columns only in a later release. Then a faulty admin page or app update can be rolled back without touching the database.
 4. Create the real admin user (Q1).
 
 **Done when**
 - [ ] A tagged release is deployed without using the production password on a PC.
-- [ ] Rolling back the gateway to its previous version was practised.
+- [ ] Rolling back the admin page to its previous version was practised.
 
 ### Task 5.3 Backup and restore
 
@@ -1181,14 +1197,14 @@ Supabase's paid plan makes daily database backups. We also keep our own, because
    ```text
    pg_dump the data of the public schema, without admin_users
    check it with pg_restore --list
-   copy the dump to private Cloudflare R2 storage
-   copy new photos to R2 with rclone copy (never sync, which can delete)
+   copy the dump to private storage at another provider
+   copy new photos there with rclone copy (never sync, which can delete)
    report success to the monitoring service
    ```
 
    - Use the same PostgreSQL major version as the project. GitHub's computers may be unable to use Supabase's direct address, so use the session pooler address.
    - Copy photos after the dump, so every photo it mentions is included.
-   - Keep dumps for 30 days, using an R2 lifecycle rule on the dump folder only.
+   - Keep dumps for 30 days, using a lifecycle rule on the dump folder only.
 2. `admin_users` is left out because its accounts live in Supabase Auth and would not exist in a new project. Admin users are created again after a restore.
 3. Write and test the restore steps in `docs/OPERATIONS.md`:
 
@@ -1197,11 +1213,11 @@ Supabase's paid plan makes daily database backups. We also keep our own, because
    empty the seeded tables, then restore the dump
    copy the photos into its bucket
    create admin users and apply the dashboard settings
-   point the gateway and admin page to the new project
+   point our own address to the new project
    ```
 
 **Done when**
-- [ ] A backup from R2 was restored into a temporary project. Product count, Tamil text and photos match, and the preview app works with it through the development gateway.
+- [ ] An outside backup was restored into a temporary project. Product count, Tamil text and photos match, and Expo Go works with it.
 - [ ] A deliberately failed backup triggers an alert.
 - [ ] The restore steps and time taken are written down.
 
@@ -1209,9 +1225,9 @@ Supabase's paid plan makes daily database backups. We also keep our own, because
 
 | Check | Alert when |
 |---|---|
-| Outside monitor on `https://api.<domain>/health` every 5 minutes | Two checks fail in a row |
+| Outside monitor calling `get_status` every 5 minutes, sending the publishable key | Two checks fail in a row |
 | Backup success report | None received for 26 hours |
-| Supabase and Cloudflare usage | A plan limit is 80% used, where they offer alerts |
+| Usage at Supabase and other providers | A plan limit is 80% used, where they offer alerts |
 | Sentry | New type of crash |
 
 Send alerts to at least two people or addresses. Build `scripts/clean-photos.ts` from section 5.10, and review its first production list by hand. Run it monthly.
@@ -1229,7 +1245,7 @@ Start production with an empty catalog. Never import the sample data there.
 - [ ] Real business details entered (Q6).
 - [ ] Real products and photos uploaded by the business user.
 - [ ] Tamil text approved (Q7).
-- [ ] Privacy policy at `/privacy` in English and Tamil. It names the business and a contact, and covers crash reports, update checks, the service providers used (Supabase, Cloudflare, Expo and Sentry), their logs, and the move to WhatsApp for orders. The owner approves it, with professional advice if needed.
+- [ ] Privacy policy on our own web address, at `/privacy`, in English and Tamil. It names the business and a contact, and covers crash reports, update checks, the service providers used (Supabase, Expo, Sentry and any web host), their logs, and the move to WhatsApp for orders. The owner approves it, with professional advice if needed.
 - [ ] Trademark and name checks finished.
 
 ### Task 5.6 Production build
@@ -1248,11 +1264,11 @@ Confirm Q5 first.
 
 1. Re-read Google's current requirements for target API level, testing and developer verification.
 2. Prepare the listing in English and Tamil: name, descriptions, 512 px icon, 1024 x 500 feature graphic, and phone screenshots using **real** products.
-3. Complete the content rating, target audience, data safety and privacy policy sections. Data safety answers must match what Sentry, Expo, Cloudflare and Supabase really collect.
+3. Complete the content rating, target audience, data safety and privacy policy sections. Data safety answers must match what Sentry, Expo, Supabase and any web host really collect.
 4. Check nightwear photos against Google's current content policy.
 5. For a new personal account, run the closed test with at least 12 people for 14 days in a row. Ask testers to use the app and give feedback; keep notes, because Google asks about the test.
 6. Apply for production access. Release to a small share of customers first, if available, watch Sentry, then to everyone.
-7. After release, set `LATEST_APP_VERSION` and check the store address used by the update button.
+7. After release, set `latest_version` in `app_release` and check the store address used by the update button.
 
 **Done when**
 - [ ] Someone outside the project installs the app from the Play Store and sends a WhatsApp order.
@@ -1279,14 +1295,14 @@ Confirm Q5 first.
 | Change | Do this |
 |---|---|
 | Products, prices, business details | Admin page; no release |
-| Database, gateway or admin page | Merge, tag, and run the production workflow |
+| Database or admin page | Merge, tag, and run the production workflow |
 | App text, layout or JavaScript fix | Publish an update to `preview`, test, then to `production`:<br>`npx eas-cli@latest update --channel production --environment production --message "..."` |
 | New native package, Expo SDK, icon, permission or `app.config.ts` native setting | Increase `version`, build, and release through the Play Store |
 
 - An update reaches only apps with the same `version`, because of the `runtimeVersion` rule. Never publish a native change as an update.
 - If an update is faulty, republish the last good one using EAS Update's rollback instructions.
 - Check the plan's user limit. The free plan covered 1,000 monthly users when checked.
-- Raise `MIN_APP_VERSION` only when an old version truly cannot work, and only after the new version is available to everyone.
+- Raise `min_version` only when an old version truly cannot work, and only after the new version is available to everyone.
 
 ### Regular work
 
@@ -1321,17 +1337,17 @@ Use the Play Store test version, a real phone and production. Do changes on deve
 | 12 | Raise the latest and minimum versions on development | Notice, then update screen |
 | 13 | Publish a small text fix with EAS Update | Appears without reinstalling |
 | 14 | Use the app and admin page on a network where `supabase.co` is blocked, for example with a DNS filter | Both work normally |
-| 15 | Restore the latest R2 backup into a temporary project | Products and photos match |
+| 15 | Restore the latest outside backup into a temporary project | Products and photos match |
 | 16 | Search production for placeholders and reference photos | None found |
 
 ## Troubleshooting
 
 | Problem | Check |
 |---|---|
-| App shows no data, and the gateway returns 503 | Development project may be paused; resume it in the dashboard |
+| App shows no data on development | Development project may be paused; resume it in the dashboard |
 | Expo Go cannot load the app code | Phone and PC on the same Wi-Fi, not a guest network; Windows network is Private; otherwise use `npx expo start --tunnel` |
 | Expo Go says the project is incompatible | SDK and Expo Go versions differ; see task 1.3 |
-| App never shows a change | Did the function change the catalog revision? Compare `/v1/status` before and after |
+| App never shows a change | Did the function change the catalog revision? Compare `get_status` before and after |
 | `permission denied for function` | A new function was not opened to the right role; see section 3.1 |
 | Admin function returns `NOT_ALLOWED` | User is not in `admin_users`, or did not complete the second step |
 | `supabase start` fails | Docker Desktop is not running |
@@ -1347,7 +1363,7 @@ Use the Play Store test version, a real phone and production. Do changes on deve
 |---|---|---|---|
 | 0 Setup | 0.1-0.4 | | |
 | 1 Thin version | 1.1-1.5 | | |
-| 2 Database and gateway | 2.1-2.4 | | |
+| 2 Database | 2.1-2.4 | | |
 | 3 Admin | 3.1-3.8 | | |
 | 4 App | 4.1-4.10 | | |
 | 5 Release | 5.1-5.8 | | |
@@ -1358,11 +1374,11 @@ Use the Play Store test version, a real phone and production. Do changes on deve
 |---|---|---|
 | Saved data could be deleted by an overflowing timer | No data-fetching library; saved catalog never expires | Task 4.3 |
 | Failed refresh could drop the saved catalog | Failures never touch it; tested with two offline restarts | Task 4.3 |
-| Development and production shared a database | Separate Supabase projects, keys and Workers | Section 2.2; tasks 5.1, 5.2 |
+| Development and production shared a database | Separate Supabase projects and keys | Section 2.2; tasks 5.1, 5.2 |
 | Shared photo changed silently | Every affected product is listed and must be confirmed | Section 5.6; task 2.2 |
 | Old spreadsheet could undo newer changes | `row_version` and quick-edit checks, with confirmation | Sections 5.4, 5.6, 5.7 |
 | APK distribution | Play Store, started early because of testing rules | Tasks 0.4, 5.6, 5.7 |
-| Home PC hosting | Supabase and Cloudflare; no server to maintain | Section 2 |
+| Home PC hosting | Supabase; no server to maintain | Section 2 |
 | Published apps could not be fixed | EAS Update and version messages in the first release | Tasks 1.4, 4.9 |
 | Paging was unnecessary | One catalog download with instant offline search | Section 4; tasks 4.3, 4.6 |
 | No quick way to mark items sold | Quick edit page | Section 5.9; task 3.3 |
