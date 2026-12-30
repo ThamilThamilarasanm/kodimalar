@@ -15,11 +15,11 @@ if (!key.startsWith('sb_publishable_')) {
 
 type Answer = { status: number; body: unknown };
 
-async function call(path: string, method = 'GET'): Promise<Answer> {
+async function call(path: string, method = 'GET', body = '{}'): Promise<Answer> {
   const response = await fetch(`${url}${path}`, {
     method,
     headers: { apikey: key!, 'Content-Type': 'application/json' },
-    body: method === 'POST' ? '{}' : undefined,
+    body: method === 'POST' ? body : undefined,
     signal: AbortSignal.timeout(15_000),
   });
   const text = await response.text();
@@ -46,6 +46,19 @@ async function getCatalog() {
 const tables = [
   'categories', 'products', 'images', 'product_images', 'business_settings',
   'catalog_state', 'app_release', 'admin_users', 'import_history',
+];
+
+// Harmless even if one were open: the values are empty or name nothing that exists.
+const adminCalls: [string, object][] = [
+  ['admin_list_products', {}],
+  ['admin_list_imports', {}],
+  ['admin_quick_edit', { product_code: '', known_version: 0, new_price: 0, new_available: false }],
+  ['admin_save_business', { details: {} }],
+  ['admin_preview_import', { product_rows: [], photos: [] }],
+  ['admin_apply_import', {
+    import_id: null, csv_name: null, product_rows: [], photos: [],
+    base_revision: null, confirmed: false,
+  }],
 ];
 
 const checks: [string, () => Promise<void>][] = [
@@ -79,6 +92,13 @@ const checks: [string, () => Promise<void>][] = [
     `table ${table} is closed`,
     async () => {
       const { status } = await call(`/rest/v1/${table}?select=*&limit=1`);
+      expect(status === 401 || status === 403, `expected a refusal, got ${status}`);
+    },
+  ]),
+  ...adminCalls.map(([name, values]): [string, () => Promise<void>] => [
+    `visitors cannot run ${name}`,
+    async () => {
+      const { status } = await call(`/rest/v1/rpc/${name}`, 'POST', JSON.stringify(values));
       expect(status === 401 || status === 403, `expected a refusal, got ${status}`);
     },
   ]),
