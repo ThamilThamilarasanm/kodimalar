@@ -1,6 +1,7 @@
 import { ApiError, getCatalog, getStatus } from './client';
+import { testCatalog } from './testCatalog';
 
-const catalog = { schema: 1, revision: 'r1', categories: [], products: [], business: {} };
+const catalog = testCatalog();
 
 const respond = (body: string, status = 200) =>
   jest.fn(async () => ({ ok: status < 400, status, text: async () => body }) as Response);
@@ -28,6 +29,8 @@ test.each([
   ['a server error', respond('{}', 503), 'server'],
   ['a page instead of data', respond('<html></html>'), 'invalid'],
   ['an unknown schema', respond(JSON.stringify({ ...catalog, schema: 2 })), 'invalid'],
+  ['a product without a price', respond(JSON.stringify({ ...catalog, products: [{ ...catalog.products[0], price: null }] })), 'invalid'],
+  ['missing business details', respond(JSON.stringify({ ...catalog, business: {} })), 'invalid'],
   ['no connection', jest.fn().mockRejectedValue(new TypeError('Network failed')), 'network'],
 ])('reports %s', async (_name, fetchMock, kind) => {
   globalThis.fetch = fetchMock as typeof fetch;

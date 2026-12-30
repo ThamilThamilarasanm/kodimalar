@@ -1,4 +1,5 @@
 // The only file that knows the server address and its paths. See section 2.1 of the plan.
+import { isCatalog, isRecord } from './checkCatalog';
 import type { Catalog, Status } from './types';
 
 const TIMEOUT_MS = 15_000;
@@ -52,9 +53,6 @@ async function getJson(path: string): Promise<unknown> {
   }
 }
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
 export async function getStatus(): Promise<Status> {
   const body = await getJson('/rest/v1/rpc/get_status');
   if (!isRecord(body) || typeof body.revision !== 'string') {
@@ -65,15 +63,6 @@ export async function getStatus(): Promise<Status> {
 
 export async function getCatalog(): Promise<Catalog> {
   const body = await getJson('/rest/v1/rpc/get_catalog');
-  if (
-    !isRecord(body) ||
-    body.schema !== 1 ||
-    typeof body.revision !== 'string' ||
-    !Array.isArray(body.categories) ||
-    !Array.isArray(body.products) ||
-    !isRecord(body.business)
-  ) {
-    throw new ApiError('invalid', 'Unexpected catalog format');
-  }
-  return body as Catalog;
+  if (!isCatalog(body)) throw new ApiError('invalid', 'Unexpected catalog format');
+  return body;
 }
