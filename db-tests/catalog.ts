@@ -35,6 +35,7 @@ export const photo = (file_name: string, digit: string): Photo => ({
 export async function emptyCatalog(db: Db): Promise<void> {
   await db.query('delete from public.products');
   await db.query('delete from public.images');
+  await db.query('delete from public.import_history');
 }
 
 /** Pretends the browser uploaded both sizes of each photo. */
