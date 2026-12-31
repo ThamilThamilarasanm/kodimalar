@@ -1,25 +1,29 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 import type { Business, Product } from '../api/types';
 import { useCatalog } from '../catalog/CatalogProvider';
 import { currentChoice } from '../catalog/choice';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
+import { CategoryTag } from '../components/CategoryTag';
+import { FactCard } from '../components/FactCard';
 import { Message } from '../components/Message';
 import { OptionPicker } from '../components/OptionPicker';
 import { PhotoGallery } from '../components/PhotoGallery';
 import { useLanguage } from '../i18n/LanguageProvider';
 import type { CatalogStackParams } from '../navigation/types';
-import { color, space } from '../theme';
+import { color, flowerFor, space } from '../theme';
 import { openWhatsApp } from '../utils/contact';
 import { buildOrderMessage } from '../utils/orderMessage';
 import { formatPrice } from '../utils/price';
 
 export function ProductDetailsScreen({ route, navigation }: NativeStackScreenProps<CatalogStackParams, 'ProductDetails'>) {
   const { catalog, offline } = useCatalog();
-  const { words } = useLanguage();
+  const { words, local } = useLanguage();
   const product = catalog?.products.find(({ code }) => code === route.params.code);
+  const { soft } = flowerFor(product?.categoryKey ?? null);
+  useLayoutEffect(() => navigation.setOptions({ headerStyle: { backgroundColor: soft } }), [navigation, soft]);
   if (!catalog || !product) {
     return (
       <View style={[styles.screen, styles.gone]}>
@@ -27,10 +31,15 @@ export function ProductDetailsScreen({ route, navigation }: NativeStackScreenPro
       </View>
     );
   }
-  return <Details product={product} business={catalog.business} offline={offline} />;
+  const category = catalog.categories.find(({ key }) => key === product.categoryKey);
+  return (
+    <Details product={product} category={category && local(category.name)} business={catalog.business} offline={offline} />
+  );
 }
 
-function Details({ product, business, offline }: { product: Product; business: Business; offline: boolean }) {
+type DetailsProps = { product: Product; category?: string; business: Business; offline: boolean };
+
+function Details({ product, category, business, offline }: DetailsProps) {
   const { words, local } = useLanguage();
   const { width } = useWindowDimensions();
   const [tapped, setTapped] = useState<{ size?: string; colour?: string }>({});
@@ -58,25 +67,27 @@ function Details({ product, business, offline }: { product: Product; business: B
     setContactFailed(!(await openWhatsApp(business.whatsappNumber, message)));
   };
 
+  const flower = flowerFor(product.categoryKey);
   const needed = asked && product.available;
   const facts = [
-    { title: words.description, text: local(product.description) },
-    { title: words.fabric, text: product.fabric },
-    { title: words.care, text: product.care },
-  ].filter(({ text }) => text?.trim());
+    { title: words.description, icon: 'reader-outline', text: local(product.description) },
+    { title: words.fabric, icon: 'shirt-outline', text: product.fabric },
+    { title: words.care, icon: 'water-outline', text: product.care },
+  ] as const;
 
   return (
     <View style={styles.screen}>
       <ScrollView ref={page} style={styles.scroller}>
-        <PhotoGallery images={product.images} width={width} faded={!product.available} />
+        <PhotoGallery images={product.images} width={width} faded={!product.available} flower={flower} />
         <View style={styles.details} onLayout={({ nativeEvent }) => { position.current.details = nativeEvent.layout.y; }}>
-          <View>
+          <View style={styles.heading}>
+            <View style={styles.category}>
+              {category && <CategoryTag name={category} flower={flower} filled />}
+              <AppText variant="caption" tone="textMuted">{product.code}</AppText>
+            </View>
             <AppText variant="title" accessibilityRole="header">{local(product.name)}</AppText>
-            <AppText variant="caption" tone="textMuted">{product.code}</AppText>
-          </View>
-          <View>
             <View style={styles.prices}>
-              <AppText variant="price" tone="primary">{formatPrice(product.price)}</AppText>
+              <AppText variant="priceLarge" tone="primary">{formatPrice(product.price)}</AppText>
               {product.mrp !== null && product.mrp > product.price && (
                 <AppText variant="caption" tone="textMuted">
                   {words.mrp} <AppText variant="caption" tone="textMuted" style={styles.mrp}>{formatPrice(product.mrp)}</AppText>
@@ -104,11 +115,8 @@ function Details({ product, business, offline }: { product: Product; business: B
               />
             </View>
           )}
-          {facts.map(({ title, text }) => (
-            <View key={title}>
-              <AppText variant="section" accessibilityRole="header">{title}</AppText>
-              <AppText>{text}</AppText>
-            </View>
+          {facts.map(({ title, icon, text }) => (
+            text?.trim() ? <FactCard key={title} title={title} text={text} icon={icon} flower={flower} /> : null
           ))}
         </View>
       </ScrollView>
@@ -131,7 +139,10 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.background },
   gone: { paddingHorizontal: space.md },
   scroller: { flex: 1 },
-  details: { padding: space.md, paddingBottom: space.lg, gap: space.md },
+  details: { padding: space.md, paddingTop: space.sm, paddingBottom: space.lg, gap: space.md },
+  // Kept close together, so the price shows below the photo without scrolling.
+  heading: { gap: space.xxs },
+  category: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.sm },
   prices: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: space.xs },
   mrp: { textDecorationLine: 'line-through' },
   // Below the scrolling part, not on top of it, so it never covers the text.

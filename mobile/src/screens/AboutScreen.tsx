@@ -2,14 +2,15 @@ import * as Application from 'expo-application';
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useCatalog } from '../catalog/CatalogProvider';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
 import { ContactButtons } from '../components/ContactButtons';
+import { FactCard } from '../components/FactCard';
+import { FlowerHeader } from '../components/FlowerHeader';
 import { LanguageSwitch } from '../components/LanguageSwitch';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { color, space } from '../theme';
+import { color, flowerFor, flowers, space } from '../theme';
 import { openLink } from '../utils/contact';
 import { TextStylesScreen } from './TextStylesScreen';
 
@@ -24,7 +25,6 @@ const testCrash = () => {
 export function AboutScreen() {
   const { catalog } = useCatalog();
   const { words, local } = useLanguage();
-  const insets = useSafeAreaInsets();
   const [privacyFailed, setPrivacyFailed] = useState(false);
   const [showTextStyles, setShowTextStyles] = useState(false);
   const business = catalog?.business;
@@ -32,51 +32,50 @@ export function AboutScreen() {
   const privacyUrl = process.env.EXPO_PUBLIC_PRIVACY_URL;
 
   const facts = business ? [
-    { title: words.hours, text: local(business.hours) },
-    { title: words.location, text: local(business.location) },
-    { title: words.delivery, text: local(business.delivery) },
-  ].filter(({ text }) => text.trim()) : [];
+    { title: words.hours, icon: 'time-outline', flower: flowers.samandhi, text: local(business.hours) },
+    { title: words.location, icon: 'location-outline', flower: flowers.thamarai, text: local(business.location) },
+    { title: words.delivery, icon: 'bicycle-outline', flower: flowers.sanguPoo, text: local(business.delivery) },
+  ] as const : [];
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.page, { paddingTop: insets.top + space.sm }]}>
-      <View style={styles.language}><LanguageSwitch /></View>
-      <View style={styles.brand}>
+    <ScrollView style={styles.screen}>
+      <FlowerHeader flower={flowerFor(null)} mixed>
+        <View style={styles.language}><LanguageSwitch /></View>
         <Image source={require('../../assets/logo/splash-mark.png')} style={styles.mark} contentFit="contain" />
-        <AppText variant="display" tone="primary" accessibilityRole="header" style={styles.centred}>{words.brand}</AppText>
-        <AppText style={styles.centred}>{words.tagline}</AppText>
+        <View>
+          <AppText variant="display" tone="primary" accessibilityRole="header">{words.brand}</AppText>
+          <AppText>{words.tagline}</AppText>
+        </View>
+      </FlowerHeader>
+      <View style={styles.page}>
+        {business && (
+          <>
+            <AppText>{local(business.story)}</AppText>
+            {facts.map((fact) => fact.text.trim() !== '' && <FactCard key={fact.title} {...fact} />)}
+            <ContactButtons business={business} />
+          </>
+        )}
+        {privacyUrl && (
+          <Button
+            kind="secondary" label={words.privacy} icon="document-text-outline"
+            onPress={async () => setPrivacyFailed(!(await openLink(privacyUrl)))}
+          />
+        )}
+        {privacyFailed && privacyUrl && (
+          <AppText tone="error" accessibilityRole="alert">{words.linkFailed.replace('{link}', privacyUrl)}</AppText>
+        )}
+        <AppText variant="caption" tone="textMuted" style={styles.centred}>
+          {words.version.replace('{version}', `${Application.nativeApplicationVersion} (${Application.nativeBuildVersion})`)}
+        </AppText>
+        {isPreview && (
+          <Button
+            kind="secondary" label={showTextStyles ? 'Hide text styles' : 'Show text styles (test)'}
+            onPress={() => setShowTextStyles((shown) => !shown)}
+          />
+        )}
+        {isPreview && <Button kind="secondary" label="Crash the app (test)" onPress={testCrash} />}
+        {showTextStyles && <TextStylesScreen />}
       </View>
-      {business && (
-        <>
-          <AppText>{local(business.story)}</AppText>
-          {facts.map(({ title, text }) => (
-            <View key={title}>
-              <AppText variant="section" accessibilityRole="header">{title}</AppText>
-              <AppText>{text}</AppText>
-            </View>
-          ))}
-          <ContactButtons business={business} />
-        </>
-      )}
-      {privacyUrl && (
-        <Button
-          kind="secondary" label={words.privacy} icon="document-text-outline"
-          onPress={async () => setPrivacyFailed(!(await openLink(privacyUrl)))}
-        />
-      )}
-      {privacyFailed && privacyUrl && (
-        <AppText tone="error" accessibilityRole="alert">{words.linkFailed.replace('{link}', privacyUrl)}</AppText>
-      )}
-      <AppText variant="caption" tone="textMuted" style={styles.centred}>
-        {words.version.replace('{version}', `${Application.nativeApplicationVersion} (${Application.nativeBuildVersion})`)}
-      </AppText>
-      {isPreview && (
-        <Button
-          kind="secondary" label={showTextStyles ? 'Hide text styles' : 'Show text styles (test)'}
-          onPress={() => setShowTextStyles((shown) => !shown)}
-        />
-      )}
-      {isPreview && <Button kind="secondary" label="Crash the app (test)" onPress={testCrash} />}
-      {showTextStyles && <TextStylesScreen />}
     </ScrollView>
   );
 }
@@ -85,7 +84,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.background },
   page: { padding: space.md, paddingBottom: space.lg, gap: space.md },
   language: { alignItems: 'flex-end' },
-  brand: { alignItems: 'center' },
   mark: { width: 96, height: 96 },
   centred: { textAlign: 'center' },
 });

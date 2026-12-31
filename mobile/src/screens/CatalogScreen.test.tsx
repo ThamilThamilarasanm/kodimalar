@@ -75,6 +75,17 @@ test('search works inside the chosen category, and can be cleared', async () => 
   expect(sareeCard()).toBeTruthy();
 });
 
+test('the chosen category is marked and becomes the heading', async () => {
+  await open();
+  const category = () => screen.getByRole('button', { name: 'Lehengas' });
+  expect(screen.getByText('Grace in every thread')).toBeTruthy();
+  expect(category()).not.toBeSelected();
+  await press('Lehengas');
+  expect(category()).toBeSelected();
+  expect(screen.getAllByText('Lehengas')).toHaveLength(2); // in the heading, and below its photo
+  expect(screen.queryByText('Grace in every thread')).toBeNull();
+});
+
 test('an empty category offers all products', async () => {
   await open();
   await press('Lehengas');

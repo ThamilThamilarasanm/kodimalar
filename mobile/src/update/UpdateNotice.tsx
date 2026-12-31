@@ -3,10 +3,10 @@ import Storage from 'expo-sqlite/kv-store';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useCatalog } from '../catalog/CatalogProvider';
-import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
+import { Notice } from '../components/Notice';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { color, radius, space } from '../theme';
+import { space } from '../theme';
 import { openLink } from '../utils/contact';
 import { checkVersion, updateAddress } from './versionCheck';
 
@@ -32,17 +32,15 @@ export function UpdateNotice() {
     Storage.setItem(storageKey, release.latestVersion).catch(() => undefined);
   };
   return (
-    <View style={styles.notice}>
-      <AppText accessibilityRole="alert">{words.updateAvailable}</AppText>
+    <Notice icon="sparkles-outline" text={words.updateAvailable}>
       <View style={styles.buttons}>
         <Button label={words.updateNow} onPress={() => void openLink(updateAddress(release))} />
         <Button kind="secondary" label={words.notNow} onPress={dismiss} />
       </View>
-    </View>
+    </Notice>
   );
 }
 
 const styles = StyleSheet.create({
-  notice: { gap: space.sm, padding: space.sm, borderRadius: radius.card, backgroundColor: color.tint },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
 });

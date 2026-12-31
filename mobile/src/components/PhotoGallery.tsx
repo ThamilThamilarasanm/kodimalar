@@ -2,18 +2,18 @@ import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import type { ProductImage } from '../api/types';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { color, radius, space } from '../theme';
+import { color, radius, space, type FlowerColors } from '../theme';
 import { AppText } from './AppText';
 import { ProductPhoto } from './ProductPhoto';
 
-type Props = { images: ProductImage[]; width: number; faded: boolean };
+type Props = { images: ProductImage[]; width: number; faded: boolean; flower: FlowerColors };
 
 /** Swipe sideways through the photos. Each one is downloaded only when it is needed. */
-export function PhotoGallery({ images, width, faded }: Props) {
+export function PhotoGallery({ images, width, faded, flower }: Props) {
   const { words } = useLanguage();
   const [seen, setSeen] = useState(0);
   const shown = Math.min(seen, images.length - 1); // a refresh can remove photos
-  if (images.length === 0) return <ProductPhoto />;
+  if (images.length === 0) return <ProductPhoto flower={flower} />;
   return (
     <View>
       <FlatList
@@ -24,7 +24,7 @@ export function PhotoGallery({ images, width, faded }: Props) {
         onScroll={({ nativeEvent }) => setSeen(Math.max(0, Math.round(nativeEvent.contentOffset.x / width)))}
         scrollEventThrottle={100}
         renderItem={({ item }) => (
-          <View style={{ width }}><ProductPhoto name={item.large} small={item.thumb} faded={faded} /></View>
+          <View style={{ width }}><ProductPhoto name={item.large} small={item.thumb} faded={faded} flower={flower} /></View>
         )}
       />
       {images.length > 1 && (

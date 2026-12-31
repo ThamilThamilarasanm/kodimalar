@@ -2,16 +2,18 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Product } from '../api/types';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { color, radius, space } from '../theme';
+import { color, flowerFor, radius, space } from '../theme';
 import { formatPrice } from '../utils/price';
 import { AppText } from './AppText';
+import { CategoryTag } from './CategoryTag';
 import { ProductPhoto } from './ProductPhoto';
 
-type Props = { product: Product; width: number; onOpen: (code: string) => void };
+type Props = { product: Product; category?: string; width: number; onOpen: (code: string) => void };
 
-export const ProductCard = memo(function ProductCard({ product, width, onOpen }: Props) {
+export const ProductCard = memo(function ProductCard({ product, category, width, onOpen }: Props) {
   const { words, local } = useLanguage();
   const name = local(product.name);
+  const flower = flowerFor(product.categoryKey);
   const price = formatPrice(product.price);
   const label = [name, price, ...(product.available ? [] : [words.soldOut])].join(', ');
   return (
@@ -20,12 +22,13 @@ export const ProductCard = memo(function ProductCard({ product, width, onOpen }:
       style={({ pressed }) => [styles.card, { width }, pressed && styles.pressed]}
     >
       <View>
-        <ProductPhoto name={product.images[0]?.thumb} faded={!product.available} />
+        <ProductPhoto name={product.images[0]?.thumb} faded={!product.available} flower={flower} />
         {!product.available && (
           <View style={styles.soldOut}><AppText variant="caption">{words.soldOut}</AppText></View>
         )}
       </View>
       <View style={styles.details}>
+        {category && <CategoryTag name={category} flower={flower} />}
         <AppText numberOfLines={2}>{name}</AppText>
         <View style={styles.prices}>
           <AppText variant="price" tone="primary">{price}</AppText>
