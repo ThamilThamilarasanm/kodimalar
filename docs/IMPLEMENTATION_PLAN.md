@@ -6,6 +6,7 @@ Version 4, 30 December 2026. Development uses Supabase only; the choice of our o
 |---|---|
 | [APP_PROMPT.md](../APP_PROMPT.md) | What the product must do |
 | [BRAND_GUIDELINES.md](../brand/BRAND_GUIDELINES.md) | How it looks and sounds |
+| [DESIGN_PATTERNS.md](../brand/DESIGN_PATTERNS.md) and [PAGE_DESIGNS.md](PAGE_DESIGNS.md) | Reusable parts, and the design of each page |
 | This plan | How to build it, and in what order |
 
 ## How to use this plan

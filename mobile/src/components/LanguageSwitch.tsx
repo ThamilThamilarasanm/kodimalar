@@ -18,6 +18,6 @@ const styles = StyleSheet.create({
   button: {
     minWidth: size.touchMin, minHeight: size.touchMin, paddingHorizontal: space.md,
     alignItems: 'center', justifyContent: 'center',
-    borderWidth: 1, borderColor: color.primary, borderRadius: radius.pill,
+    borderWidth: 1, borderColor: color.primary, borderRadius: radius.pill, backgroundColor: color.surface,
   },
 });
