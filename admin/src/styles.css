@@ -37,7 +37,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 
 .message { padding: var(--space-sm); border-left: 4px solid; border-radius: var(--space-xxs); background: var(--color-surface); }
 .message.error { color: var(--color-error); }
-.message.success { color: var(--color-success); }
+.message.success { color: var(--flower-marikozhundhu-deep); background: var(--flower-marikozhundhu-soft); }
 .empty { display: none; }
 .notice { max-width: calc(1120px - 2 * var(--space-md)); margin: var(--space-md) auto 0; width: calc(100% - 2 * var(--space-md)); }
 
@@ -49,20 +49,34 @@ button:disabled { opacity: 0.6; cursor: default; }
 .sign-in form { display: grid; gap: var(--space-md); }
 .qr { width: 220px; justify-self: center; background: #fff; }
 
+/* The six category flowers in shop order. Decoration only. */
+.top::before, .sign-in::before {
+  content: ''; height: var(--space-xs);
+  background: linear-gradient(
+    to right,
+    var(--flower-thamarai-petal) 0 16.6%, var(--flower-sangu-poo-petal) 0 33.3%, var(--flower-samandhi-petal) 0 50%,
+    var(--flower-kanakambaram-petal) 0 66.6%, var(--flower-marikozhundhu-petal) 0 83.3%, var(--flower-december-poo-petal) 0
+  );
+}
+.top::before { flex: none; width: calc(100% + 2 * var(--space-md)); margin: 0 calc(-1 * var(--space-md)) var(--space-xs); }
+.sign-in::before { border-radius: var(--radius-pill); }
 .top {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  padding: var(--space-xs) var(--space-md) 0;
+  padding: 0 var(--space-md);
   border-bottom: 1px solid var(--color-line); background: var(--color-surface);
 }
 .page { display: grid; gap: var(--space-md); max-width: 1120px; margin: 0 auto; padding: var(--space-md); }
 
 .page[hidden] { display: none; }
-.top nav { display: flex; flex-basis: 100%; gap: var(--space-md); overflow-x: auto; }
+.top nav { display: flex; flex-basis: 100%; gap: var(--space-xs); padding-bottom: var(--space-xs); overflow-x: auto; }
 .top nav a {
   display: grid; align-items: center; min-height: var(--size-touch-min);
-  border-bottom: 3px solid transparent; color: var(--color-text); font-weight: 600; text-decoration: none;
+  padding: 0 var(--space-md); border-radius: var(--radius-pill);
+  color: var(--color-text); font-weight: 600; text-decoration: none; white-space: nowrap;
 }
-.top nav a[aria-current] { border-color: var(--color-primary); color: var(--color-primary); }
+.top nav a[aria-current] { background: var(--color-primary); color: var(--color-on-primary); }
+.top nav a:focus-visible { outline-offset: -5px; }
+.top nav a[aria-current]:focus-visible { outline-color: var(--color-on-primary); }
 
 .steps, .bullets { margin: 0; padding-left: var(--space-lg); }
 .bullets { list-style: disc; }
