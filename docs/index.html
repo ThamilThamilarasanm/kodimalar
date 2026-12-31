@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kodimalar case study</title>
+<meta name="description" content="A clothing shop app, admin page and database, built the AI-native way and verified at every step.">
+<meta property="og:title" content="Kodimalar case study">
+<meta property="og:description" content="A clothing shop app, admin page and database, built the AI-native way and verified at every step.">
+<meta property="og:image" content="https://thamilthamilarasanm.github.io/kodimalar/showcase/social.jpg">
+<link rel="icon" href="showcase/mark-colour.svg">
+<style>
+@font-face{font-family:Arima;font-weight:600;src:url(showcase/Arima-600.ttf);font-display:swap}
+@font-face{font-family:"Mukta Malar";font-weight:400;src:url(showcase/MuktaMalar-400.ttf);font-display:swap}
+@font-face{font-family:"Mukta Malar";font-weight:700;src:url(showcase/MuktaMalar-700.ttf);font-display:swap}
+:root{color-scheme:light;--red:#7A1E3A;--green:#2F5D50;--gold:#E3A72F;--bg:#FBF8F3;--tint:#F5E6EA;--ink:#2B1B20;--muted:#6B5A5F;--line:#E6DDD6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Mukta Malar",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Arima,Georgia,serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;margin:0}
+p{margin:0;max-width:66ch}img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1200px;margin:auto;display:grid;gap:clamp(24px,3.5vw,44px)}
+.red{background:var(--red);color:#fff}.green{background:var(--green);color:#fff}.tint{background:var(--tint)}
+.head{display:grid;gap:12px}
+.hero{padding-block:24px 0;overflow:hidden}
+.hero nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.hero nav img{width:170px;margin-right:auto}.hero nav a{padding:10px 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.say{display:grid;gap:22px;padding-block:24px 64px}.say p{font-size:19px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a{padding:12px 22px;border-radius:10px;border:1px solid #fff;text-decoration:none;font-weight:700}
+.go a:first-child{background:#fff;color:var(--red)}
+.fan{display:flex;gap:18px;align-items:flex-start;height:560px}
+.phone{border:8px solid var(--ink);border-radius:32px;overflow:hidden;background:var(--bg)}
+.phone img{width:100%}
+.fan .phone{flex:1}.fan .phone:nth-child(2){margin-top:72px}
+.steps{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:40px;align-items:start}
+.tabs{display:grid;gap:8px}
+.tabs button{font:inherit;text-align:left;color:inherit;background:none;border:1px solid transparent;border-radius:12px;padding:14px 16px;cursor:pointer;min-height:48px}
+.tabs button b{display:block;font-size:19px}.tabs button span{color:var(--muted)}
+.tabs button:hover{border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}.tabs button[aria-selected=true] span{color:#fff}
+.view{display:grid;gap:14px;justify-items:center;margin:0}
+.view .phone{width:min(330px,100%)}
+.desk{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;width:100%}
+figcaption{color:var(--muted);max-width:60ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.three figure{margin:0;display:grid;gap:14px;align-content:start}.three .phone{width:min(300px,100%)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.two figure{margin:0;display:grid;gap:14px;align-content:start}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.loop li{border-top:3px solid var(--gold);padding-top:14px;display:grid;gap:6px;align-content:start}
+.proof{display:grid;gap:0}
+.proof div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px 32px;padding:18px 0;border-top:1px solid #ffffff59;align-items:baseline}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.nums dd{margin:0;font:600 clamp(36px,5vw,60px)/1.2 Arima,serif;color:var(--red)}
+.flow{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;gap:16px;align-items:center}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:6px}
+.box.k{background:var(--red);color:#fff;border:0}.arr{font-size:28px;color:var(--red);text-align:center}
+.done{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}ul{margin:10px 0 0;padding-left:20px}
+footer{font-size:15px}
+@media(max-width:900px){.top,.steps,.three,.two,.flow,.done{grid-template-columns:minmax(0,1fr)}.loop,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.say{padding-bottom:0}.fan{height:430px}.three figure{justify-items:center}.arr{transform:rotate(90deg)}.proof div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.desk{overflow-x:auto}.desk img{width:680px;max-width:none}.desk .fit{width:100%;max-width:100%}}
+@media(max-width:480px){.fan .phone:nth-child(3){display:none}.loop{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band red hero"><div class="in">
+  <nav aria-label="Main"><img src="showcase/logo-horizontal-reversed.svg" alt="Kodimalar" width="170" height="51"><a href="#tour">Tour</a><a href="#admin">Admin page</a><a href="#ai">AI workflow</a><a href="https://github.com/thamilthamilarasanm/kodimalar">Code</a></nav>
+  <div class="top">
+    <div class="say">
+      <h1>A clothing shop in your pocket, built the AI-native way</h1>
+      <p>An Android app, an admin page and a database for a home-based business in Tamil Nadu. I set the direction, the limits and the approval gates. Claude Code did much of the building. Tests and real use decided what was accepted.</p>
+      <div class="go"><a href="#tour">Take the tour</a><a href="#ai">See how AI was used</a></div>
+    </div>
+    <div class="fan">
+      <div class="phone"><img src="showcase/app-category.webp" width="600" height="1231" alt="App: chudidhars in a two-column grid, one marked sold out"></div>
+      <div class="phone"><img src="showcase/app-product.webp" width="600" height="1231" alt="App: product page with a large photo and an order button"></div>
+      <div class="phone"><img src="showcase/app-catalog-ta.webp" width="600" height="1231" alt="App: the shop in Tamil"></div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="tour"><div class="in">
+  <div class="head"><h2>From a spreadsheet to a WhatsApp order</h2><p>Follow one catalog from the owner's file to a customer's message. Choose a step.</p></div>
+  <div class="steps">
+    <div class="tabs" role="tablist" aria-label="Tour steps" aria-orientation="vertical"></div>
+    <figure class="view" id="view" role="tabpanel" tabindex="0"><div class="desk"><img src="showcase/admin-errors.webp" width="1600" height="1040" alt="Admin page listing three problems with row, column and fix"></div><figcaption>The file has three mistakes. Each is listed with its row, its column and how to fix it. Nothing was changed.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="in">
+  <div class="head"><h2>Made for the customer's real conditions</h2><p>Two languages, weak connections and shoppers who already use WhatsApp.</p></div>
+  <div class="three">
+    <figure><div class="phone"><img loading="lazy" src="showcase/app-offline.webp" width="600" height="1231" alt="App showing products with an offline notice"></div><h3>Works offline</h3><p>The saved catalog opens at once. A failed refresh never removes it.</p></figure>
+    <figure><div class="phone"><img loading="lazy" src="showcase/app-choose.webp" width="600" height="1231" alt="App asking the customer to choose a size"></div><h3>Explains, never just blocks</h3><p>Order without a size, and the page moves to the choice and says what is missing.</p></figure>
+    <figure><div class="phone"><img loading="lazy" src="showcase/app-about.webp" width="600" height="1231" alt="About page with hours, location and contact buttons"></div><h3>The owner controls the words</h3><p>Hours, story and order message come from the admin page, without an app update.</p></figure>
+  </div>
+</div></section>
+
+<section class="band" id="admin"><div class="in">
+  <div class="head"><h2>An admin page for someone who is not technical</h2><p>Sign-in needs a password and an authenticator code. The database checks both on every request.</p></div>
+  <div class="two">
+    <figure><div class="desk"><picture><source media="(max-width:600px)" srcset="showcase/admin-phone.webp"><img class="fit" loading="lazy" src="showcase/admin-products.webp" width="1600" height="1040" alt="Admin product list with buttons to mark sold out and change price"></picture></div><h3>Everyday changes take one tap</h3><p>Mark an item sold out or change its price from a phone or a computer.</p></figure>
+    <figure><div class="desk"><img loading="lazy" src="showcase/admin-business.webp" width="1600" height="1040" alt="Admin form for contact numbers and opening hours in English and Tamil"></div><h3>Business details in two languages</h3><p>A warning stays on every page while the WhatsApp number is only a placeholder.</p></figure>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="in">
+  <div class="head"><h2>The database makes the rules</h2><p>The app and the browser can be out of date or bypassed, so neither is trusted. Every table is closed. Only named functions are open.</p></div>
+  <div class="flow">
+    <div class="box"><h3>Android app</h3><p>Reads through two public functions. Keeps a checked copy on the phone.</p></div><div class="arr" aria-hidden="true">→</div>
+    <div class="box k"><h3>PostgreSQL on Supabase</h3><p>Checks the user, compares versions, and saves a whole import or none of it.</p></div><div class="arr" aria-hidden="true">←</div>
+    <div class="box"><h3>Admin page</h3><p>Checks the CSV, prepares photos, and shows every change first.</p></div>
+  </div>
+  <p><a href="https://github.com/thamilthamilarasanm/kodimalar/blob/main/docs/ARCHITECTURE.md">Architecture, security and trade-offs</a></p>
+</div></section>
+
+<section class="band green" id="ai"><div class="in">
+  <div class="head"><h2>AI writes quickly. The process makes it trustworthy.</h2><p>The same loop ran in each phase.</p></div>
+  <ol class="loop">
+    <li><h3>Specify</h3><p>A short request became a specification with limits and a checklist.</p></li>
+    <li><h3>Plan</h3><p>Every task has a "Done when" check before any code.</p></li>
+    <li><h3>Build</h3><p>One task, one branch, small commits, tests included.</p></li>
+    <li><h3>Prove</h3><p>CI builds the real database and uses the admin page in a browser.</p></li>
+    <li><h3>Approve</h3><p>Work stops at a gate until a person has used it.</p></li>
+  </ol>
+  <div class="proof">
+    <div><h3>The checks were checked</h3><p>One pull request contains a mistake on purpose, to prove that CI catches it.</p><a href="https://github.com/thamilthamilarasanm/kodimalar/pull/2">Pull request 2</a></div>
+    <div><h3>A person found what tests could not</h3><p>All tests passed, yet a status label looked like a button and led to wrong changes. It was redesigned the same day.</p><a href="https://github.com/thamilthamilarasanm/kodimalar/pull/15">Pull request 15</a></div>
+    <div><h3>Gaps are reported, not hidden</h3><p>166 tests passed, and the same report says what had not been tried on a phone.</p><a href="https://github.com/thamilthamilarasanm/kodimalar/pull/24">Pull request 24</a></div>
+  </div>
+  <p><a href="https://github.com/thamilthamilarasanm/kodimalar/blob/main/docs/AI_WORKFLOW.md">Read the full workflow, with evidence</a></p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Where it stands</h2>
+  <dl class="nums">
+    <div><dt>automated tests, all passing</dt><dd>302</dd></div>
+    <div><dt>pull requests, one closed on purpose</dt><dd>24</dd></div>
+    <div><dt>for 500 products, compressed</dt><dd>192 KB</dd></div>
+    <div><dt>of building, once the specification and plan were ready</dt><dd>1 day</dd></div>
+  </dl>
+  <div class="done">
+    <div><h3>Working today</h3><ul><li>Database, admin page and all app screens</li><li>Installed preview app on a real phone</li><li>Automated checks on every change</li></ul></div>
+    <div><h3>Before launch</h3><ul><li>Final quality pass on phones</li><li>Tamil text reviewed by a fluent speaker</li><li>Production project, backups, monitoring and Play Store</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band red"><div class="in">
+  <h2>Read the code, or the thinking behind it</h2>
+  <div class="go"><a href="https://github.com/thamilthamilarasanm/kodimalar">Open the repository</a><a href="https://github.com/thamilthamilarasanm">My GitHub profile</a></div>
+  <p>Screens are the real app and admin page with sample products, captured on 31 December 2026. The app was captured in a browser build at phone size. Numbers are from the same day. Photos: Pexels, with <a href="https://github.com/thamilthamilarasanm/kodimalar/blob/main/sample-data/IMAGE_SOURCES.md">sources</a>.</p>
+</div></footer>
+<script>
+{
+  const steps = [
+    ['Check the file', 'Mistakes, in plain language', 'admin-errors', 'Admin page listing three problems with row, column and fix', 'The file has three mistakes. Each is listed with its row, its column and how to fix it. Nothing was changed.'],
+    ['Preview every change', 'Old and new values', 'admin-preview', 'Admin preview asking to confirm that an old file will replace a newer price', 'This older file would undo a price changed earlier on the Products page. Publishing waits until the owner confirms.'],
+    ['Publish once', 'Even after a double click', 'admin-history', 'Upload history showing 17 new products and 1 changed', 'The history shows who published what. Repeating the same upload returns the first result instead of publishing twice.'],
+    ['Browse the shop', 'English or Tamil', 'app-catalog', 'App catalog with search, categories and product cards', 'Customers see the new catalog after a refresh. No app update is needed.'],
+    ['Choose and order', 'Four taps or so', 'app-chosen', 'Product page with size M and colour red selected', 'WhatsApp opens with the message written: “Red chudidhar with floral dupatta (CHU-001), Size: M | Colour: Red, Price: ₹1,499”.'],
+  ];
+  const tabs = document.querySelector('.tabs'), view = document.getElementById('view');
+  const show = (n, focus) => {
+    const [, , file, alt, text] = steps[n], app = file.startsWith('app');
+    view.innerHTML = `<div class="${app ? 'phone' : 'desk'}"><img src="showcase/${file}.webp" width="${app ? 600 : 1600}" height="${app ? 1231 : 1040}" alt="${alt}"></div><figcaption>${text}</figcaption>`;
+    view.setAttribute('aria-labelledby', `tab-${n}`);
+    [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; });
+    if (focus) tabs.children[n].focus();
+  };
+  tabs.innerHTML = steps.map(([name, sub], i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="view"><b>${name}</b><span>${sub}</span></button>`).join('');
+  [...tabs.children].forEach((b, i) => {
+    b.onclick = () => show(i);
+    b.onkeydown = (e) => {
+      const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (move) { e.preventDefault(); show((i + move + steps.length) % steps.length, true); }
+    };
+  });
+  show(0);
+}
+</script>
+</body>
+</html>
