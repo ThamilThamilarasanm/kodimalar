@@ -2,7 +2,7 @@
 
 Kodimalar is a clothing catalog: an Expo app (`mobile/`), an admin page (`admin/`) and a Supabase backend (`supabase/`).
 
-Read first: `APP_PROMPT.md` (what), `docs/IMPLEMENTATION_PLAN.md` (how and in what order), `brand/BRAND_GUIDELINES.md` (look and wording). The plan holds the full rules; this file is the short version.
+Read first: `APP_PROMPT.md` (what), `docs/IMPLEMENTATION_PLAN.md` (how and in what order), `brand/BRAND_GUIDELINES.md` (look and wording), `brand/DESIGN_PATTERNS.md` (reusable parts). The plan holds the full rules; this file is the short version.
 
 ## How to work
 
@@ -13,7 +13,17 @@ Read first: `APP_PROMPT.md` (what), `docs/IMPLEMENTATION_PLAN.md` (how and in wh
 - If documents disagree or a step does not work as written, ask before inventing another approach.
 - In pull requests, say what was checked and what was **not** checked.
 
+## Before every pull request and merge
+
+1. Run the `review-pr` skill on your own diff, and fix what it finds.
+2. Run the `validate-app` skill. Everything must pass; report what could not run.
+3. After pushing, wait for CI on the latest commit. Never merge with a failed or unfinished check.
+
+The skills are in `.claude/skills/`. CI runs the same script as `validate-app` on every pull request and every merge to `main`.
+
 ## Commands
+
+`npm run validate` runs every check below (needs Docker). Add part names to run less: `npm run validate -- app admin`.
 
 | Where | Check |
 |---|---|
