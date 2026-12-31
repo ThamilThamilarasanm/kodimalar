@@ -17,7 +17,7 @@ h2{font-size:28px;line-height:38px;margin:56px 0 16px;color:#7A1E3A}
 p{margin:0}
 img{display:block;max-width:100%}
 .hero{width:560px}
-.tag{font-size:22px;line-height:32px;margin-top:16px}
+.line{font-size:22px;line-height:32px;margin-top:16px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .box{background:#fff;border:1px solid #E6DDD6;border-radius:12px;padding:24px;display:flex;align-items:center;justify-content:center;min-height:210px}
 .box img{max-height:165px}
@@ -28,25 +28,34 @@ img{display:block;max-width:100%}
 .w{color:#fff}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start}
 .big{font-size:40px;line-height:56px}
-.ui{background:#fff;border:1px solid #E6DDD6;border-radius:12px;padding:16px;max-width:360px}
-.chips,.sizes{display:flex;gap:8px;flex-wrap:wrap}
-.chip,.size{min-height:48px;border:1px solid #E6DDD6;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
-.chip{border-radius:999px;padding:0 18px}
-.size{width:48px;border-radius:10px}
+.ui{background:#fff;border:1px solid #E6DDD6;border-radius:16px;padding:16px;max-width:360px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.size{min-height:48px;border:1px solid #E6DDD6;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.size{width:48px;border-radius:14px}
 .on{background:#7A1E3A;color:#fff;border-color:#7A1E3A}
-.ph{background:#F5E6EA;border-radius:12px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+.ph{background:#FFD3E3;border-radius:16px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
 .ph img{width:50%}
 .price{font-weight:700;font-size:18px;color:#7A1E3A}
 s{color:#6B5A5F;margin-left:8px}
-.btn{height:52px;border-radius:10px;border:1px solid #7A1E3A;display:flex;align-items:center;justify-content:center;font-weight:600;margin-top:12px}
+.btn{height:52px;border-radius:14px;border:1px solid #7A1E3A;display:flex;align-items:center;justify-content:center;font-weight:600;margin-top:12px}
 .sec{color:#7A1E3A;background:#fff}
 .stack>*+*{margin-top:16px}
+.fl{border-radius:16px;padding:16px;background:var(--s);color:var(--d)}
+.fl svg{display:block;width:88px;height:88px;fill:var(--p);margin-bottom:12px}
+.fl p+p{font-size:14px;line-height:22px}
+.rail{display:flex;gap:12px;text-align:center;font-size:14px;line-height:22px}
+.rail i{display:grid;place-items:center;width:76px;height:76px;margin-bottom:4px;border:3px solid var(--s);border-radius:50%;background:var(--s)}
+.rail svg{width:46px;height:46px;fill:var(--p)}
+.rail .sel{color:var(--d);font-weight:600}
+.rail .sel i{border-color:var(--d)}
+.tag{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;font-size:14px;line-height:22px;color:#A3124F}
+.tag:before{content:"";width:10px;height:10px;background:#E5397F;border-radius:8px 0}
 </style>
 </head>
 <body>
 <main>
 <h1><img class="hero" src="logo/logo-horizontal.svg" alt="Kodimalar"></h1>
-<p class="tag d">Grace in every thread · <span lang="ta">இழைதோறும் அழகு</span></p>
+<p class="line d">Grace in every thread · <span lang="ta">இழைதோறும் அழகு</span></p>
 
 <h2>Logo</h2>
 <div class="row">
@@ -62,10 +71,22 @@ s{color:#6B5A5F;margin-left:8px}
 <div class="sw w" style="background:#2F5D50"><b>Kodi</b>#2F5D50 · secondary</div>
 <div class="sw" style="background:#E3A72F"><b>Manjal</b>#E3A72F · highlight</div>
 <div class="sw" style="background:#FBF8F3"><b>Malli</b>#FBF8F3 · background</div>
-<div class="sw" style="background:#F5E6EA"><b>Rose tint</b>#F5E6EA · soft fill</div>
+<div class="sw" style="background:#F5E6EA"><b>Rose tint</b>#F5E6EA · open tab</div>
 <div class="sw w" style="background:#2B1B20"><b>Ink</b>#2B1B20 · text</div>
 <div class="sw w" style="background:#6B5A5F"><b>Muted ink</b>#6B5A5F · secondary text</div>
 <div class="sw w" style="background:#B3261E"><b>Error</b>#B3261E · errors only</div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="f"><path transform="rotate(0)" d="M0-4C-22-18-22-38 0-50C22-38 22-18 0-4Z"/><path transform="rotate(72)" d="M0-4C-22-18-22-38 0-50C22-38 22-18 0-4Z"/><path transform="rotate(144)" d="M0-4C-22-18-22-38 0-50C22-38 22-18 0-4Z"/><path transform="rotate(216)" d="M0-4C-22-18-22-38 0-50C22-38 22-18 0-4Z"/><path transform="rotate(288)" d="M0-4C-22-18-22-38 0-50C22-38 22-18 0-4Z"/><circle r="8" fill="#E3A72F"/></g></defs></svg>
+<h2>Category flowers</h2>
+<p style="margin-bottom:16px">Arakku acts, flowers guide: buttons and prices stay Arakku, and flower colours show the category.</p>
+<div class="row">
+<div class="fl" style="--p:#E5397F;--s:#FFD3E3;--d:#A3124F"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f"/></svg><p><b>Thamarai</b> <span lang="ta">தாமரை</span> · Sarees</p><p>Petal #E5397F<br>Soft #FFD3E3<br>Deep #A3124F</p></div>
+<div class="fl" style="--p:#4457D6;--s:#DAE0FF;--d:#2C3BA0"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f"/></svg><p><b>Sangu poo</b> <span lang="ta">சங்குப்பூ</span> · Chudidhars</p><p>Petal #4457D6<br>Soft #DAE0FF<br>Deep #2C3BA0</p></div>
+<div class="fl" style="--p:#F7B500;--s:#FFE9A8;--d:#6E4A00"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f"/></svg><p><b>Samandhi</b> <span lang="ta">சாமந்தி</span> · Kurtis &amp; Tops</p><p>Petal #F7B500<br>Soft #FFE9A8<br>Deep #6E4A00</p></div>
+<div class="fl" style="--p:#F26B3A;--s:#FFD9C7;--d:#96330A"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f"/></svg><p><b>Kanakambaram</b> <span lang="ta">கனகாம்பரம்</span> · Lehengas</p><p>Petal #F26B3A<br>Soft #FFD9C7<br>Deep #96330A</p></div>
+<div class="fl" style="--p:#2FA36B;--s:#CDF0DB;--d:#155C39"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f"/></svg><p><b>Marikozhundhu</b> <span lang="ta">மரிக்கொழுந்து</span> · Blouses</p><p>Petal #2FA36B<br>Soft #CDF0DB<br>Deep #155C39</p></div>
+<div class="fl" style="--p:#8A56D0;--s:#E8DAFB;--d:#5D2F9E"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f"/></svg><p><b>December poo</b> <span lang="ta">டிசம்பர் பூ</span> · Nightwear</p><p>Petal #8A56D0<br>Soft #E8DAFB<br>Deep #5D2F9E</p></div>
 </div>
 
 <h2>Typography</h2>
@@ -78,11 +99,12 @@ s{color:#6B5A5F;margin-left:8px}
 <div class="two">
 <div class="ui">
 <div class="ph"><img src="logo/mark-colour.svg" alt="Photo placeholder"></div>
-<p style="margin-top:12px">Sample cotton saree</p>
+<p class="tag">Sarees</p>
+<p>Sample cotton saree</p>
 <p><span class="price">₹1,499</span><s>₹1,899</s></p>
 </div>
 <div class="stack">
-<div class="chips"><span class="chip on">Sarees</span><span class="chip">Chudidhars</span><span class="chip" lang="ta">குர்திகள்</span></div>
+<div class="rail"><div style="--p:#E5397F;--s:#FFD3E3;--d:#A3124F" class="sel"><i><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f"/></svg></i>Sarees</div><div style="--p:#4457D6;--s:#DAE0FF;--d:#2C3BA0"><i><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f"/></svg></i>Chudidhars</div><div style="--p:#F7B500;--s:#FFE9A8;--d:#6E4A00"><i><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f"/></svg></i>Kurtis</div></div>
 <div class="sizes"><span class="size">S</span><span class="size on">M</span><span class="size">L</span><span class="size">XL</span></div>
 <div style="max-width:360px"><div class="btn on">Order via WhatsApp</div><div class="btn sec">Call to order</div></div>
 </div>

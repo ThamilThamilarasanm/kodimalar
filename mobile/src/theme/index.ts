@@ -3,6 +3,18 @@ import type { TextStyle } from 'react-native';
 import tokens from './tokens.json';
 
 export const { color, space, radius, size } = tokens;
+
+/** petal: shapes only, never text. soft: large fills. deep: text and icons on soft, white or the page. */
+export type FlowerColors = { petal: string; soft: string; deep: string };
+export type FlowerName = keyof typeof tokens.flower;
+export const flowers: Record<FlowerName, FlowerColors> = tokens.flower;
+
+/** Each category has its own flower. "All", and a category added later, get the brand's own. */
+export const flowerFor = (categoryKey: string | null): FlowerColors => {
+  const names: Partial<Record<string, string>> = tokens.categoryFlower;
+  return flowers[(names[categoryKey ?? ''] ?? 'kodimalar') as FlowerName];
+};
+
 export const productImageAspectRatio = tokens.productImageAspectRatio;
 
 /** One family per file. Android then never has to guess or fake a weight. */
