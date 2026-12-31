@@ -28,7 +28,7 @@ flowchart LR
   H -- approved --> I[Next phase]
 ```
 
-## Five practices, with examples
+## Six practices, with examples
 
 ### 1. Turn a prompt into a specification
 
@@ -62,6 +62,15 @@ All automated tests were passing when I used the admin page for the first time. 
 
 Later pull requests say what was **not** proven. For example, [PR 24](https://github.com/thamilthamilarasanm/kodimalar/pull/24) reports 166 passing tests and then: "Not checked yet: a real crash arriving in Sentry from a phone." In the plan, checks that need a real phone stay unticked until they are done. The [pull request template](../.github/pull_request_template.md) now asks for this every time.
 
+### 6. Turn repeated instructions into skills
+
+| Skill | What it does | When it runs |
+|---|---|---|
+| [`review-pr`](../.claude/skills/review-pr/SKILL.md) | Reviews a change against this project's own risks, such as an old file undoing a newer price | By the agent, before opening or merging a pull request |
+| [`validate-app`](../.claude/skills/validate-app/SKILL.md) | Runs every check, looks at changed screens, and reports what could not be tested | By the agent at the same moments. CI runs [the same script](../scripts/validate.ts) on every pull request and merge |
+
+The script is a hard check: it passes or fails. The review is judgement, so it advises and a person decides.
+
 ## Limits given to the agent
 
 | Limit | Enforced by |
@@ -72,15 +81,15 @@ Later pull requests say what was **not** proven. For example, [PR 24](https://gi
 | No production app with a wrong address, no crash reports or no privacy policy | The build stops |
 | No silent scope growth | An "out of scope" list and a "postponed" list |
 
-[`CLAUDE.md`](../CLAUDE.md) puts these rules in the file the agent reads at the start of each session. It was added after phase 4, distilled from the plan; until then the plan carried the rules.
+[`CLAUDE.md`](../CLAUDE.md) puts these rules in the file the agent reads at the start of each session. It was added on 31 December 2026, distilled from the plan; until then the plan carried the rules.
 
 ## In numbers
 
-Measured from Git on 31 December 2026.
+The first day, 30 December 2026, measured from Git.
 
 | Measure | Value |
 |---|---|
-| Build time, first commit to last merge | 7 h 41 min, on 30 December 2026 |
+| Build time, first commit to last merge | 7 h 41 min |
 | Pull requests | 24: 23 merged, 1 closed on purpose |
 | Commits, without merges | 91, of which 56 name Claude as co-author |
 | Automated tests | 302, plus 19 public API checks |

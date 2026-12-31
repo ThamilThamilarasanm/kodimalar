@@ -65,6 +65,16 @@ To run it on a phone, copy `mobile/.env.example` to `mobile/.env` and enter a se
 npx expo start
 ```
 
+## Check everything
+
+With Docker running and the packages installed in all three folders:
+
+```bash
+npm run validate
+```
+
+This includes the browser tests, which delete the products in the local database.
+
 ## Stop
 
 ```bash
