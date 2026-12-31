@@ -8,7 +8,7 @@ An Android catalog app, a staff admin page and a PostgreSQL backend for a home-b
 
 It is also a worked example of **how I build software with AI**: I set the direction, the constraints and the approval gates; Claude Code does much of the implementation; tests, CI and hands-on use decide what gets merged.
 
-![Product cards in the app, in English and Tamil, and the order screen](docs/showcase/readme-app.webp)
+![The shop, a category in its flower colour, a product, and the shop in Tamil](docs/showcase/readme-app.webp)
 
 ## If you only have a few minutes
 
@@ -40,19 +40,20 @@ It is also a worked example of **how I build software with AI**: I set the direc
 | Customers lose their connection | The saved catalog is never removed by a failed refresh | [`store.ts`](mobile/src/catalog/store.ts) |
 | A new table could be exposed by accident | Everything is closed by default, and a test fails if anything opens | [`access.test.ts`](db-tests/access.test.ts) |
 | Crash reports could leak personal data | Links, phone numbers and emails are removed before sending | [`privacy.ts`](mobile/src/crash/privacy.ts) |
+| A colourful design can become unreadable | Every flower colour is tested for contrast | [`theme.test.ts`](mobile/src/theme/theme.test.ts) |
 | Excel's plain CSV format destroys Tamil text | The damage is detected and explained in plain language | [`rowSchema.ts`](admin/src/importer/rowSchema.ts) |
 
 ## Tests
 
 | Suite | Tests | Covers |
 |---|---:|---|
-| App | 166 | Offline store, order messages, languages, screens, version rules, crash privacy |
+| App | 177 | Offline store, order messages, languages, screens, readable colours, version rules, crash privacy |
 | Admin page | 87 | CSV checks, photo preparation in a real browser, error messages |
 | Database | 37 | Access rules, import, concurrency, catalog size |
 | Browser, end to end | 12 | Sign-in with two steps, upload, retry after a lost connection |
 | Public API check | 19 checks | What a visitor can and cannot call |
 
-[CI](.github/workflows/ci.yml) runs all of them on every pull request, against a real Supabase started from the migrations. Counts are from 31 December 2026.
+`npm run validate` runs everything. [CI](.github/workflows/ci.yml) runs the same script on every pull request and merge, against a real Supabase started from the migrations. Counts are from 31 December 2026.
 
 ## Status
 
@@ -83,6 +84,8 @@ See the [setup guide](docs/SETUP.md). The database and admin page run entirely o
 | [Product specification](APP_PROMPT.md) | What that prompt became: scope, rules and acceptance checklist |
 | [Implementation plan](docs/IMPLEMENTATION_PLAN.md) | Tasks, "done when" checks and approval gates |
 | [Brand guidelines](brand/BRAND_GUIDELINES.md) | Look, voice and design tokens |
+| [Design patterns](brand/DESIGN_PATTERNS.md) and [page designs](docs/PAGE_DESIGNS.md) | Reusable parts, and before and after pictures |
 | [CLAUDE.md](CLAUDE.md) | Rules an AI agent follows in this repository |
+| Skills: [review-pr](.claude/skills/review-pr/SKILL.md) and [validate-app](.claude/skills/validate-app/SKILL.md) | What the agent does before every pull request and merge |
 | [Operations](docs/OPERATIONS.md) | Running the service |
 | [Tamil review](docs/TAMIL_REVIEW.md) | Every translated text, for a human reviewer |

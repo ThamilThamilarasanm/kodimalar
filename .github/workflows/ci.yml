@@ -1,3 +1,4 @@
+# The checks themselves are in scripts/validate.ts, so they are the same here and on a computer.
 name: Checks
 
 on:
@@ -14,21 +15,15 @@ concurrency:
 
 jobs:
   secrets:
-    name: No secret keys
+    name: Repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Look for Supabase secret keys and .env files
-        run: |
-          if git grep -nIE 'sb_secret_[A-Za-z0-9]{8,}|sbp_[a-f0-9]{20,}'; then
-            echo "::error::A secret key is in the repository. Remove it and replace the key."
-            exit 1
-          fi
-          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.example$'; then
-            echo "::error::An .env file is in the repository."
-            exit 1
-          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: node scripts/validate.ts repo
 
   database:
     name: Database
@@ -41,25 +36,13 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
+      - run: npm ci
+        working-directory: admin
       # Linux may otherwise lend these ports to other connections, and the start fails.
       - name: Reserve the database ports
         run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
-      - name: Build the database from the migrations
-        run: npx supabase start -x studio,imgproxy,realtime,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor
-      - run: npm run test:db
-      - name: Check the public API
-        run: |
-          key=$(npx supabase status -o env | sed -n 's/^PUBLISHABLE_KEY="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p')
-          API_URL=http://127.0.0.1:54321 API_KEY="$key" node scripts/check-api.ts
-      - name: Use the admin page in a real browser
-        working-directory: admin
-        run: |
-          npm ci
-          status=$(cd .. && npx supabase status -o env)
-          setting() { echo "$status" | grep "^$1=" | cut -d= -f2- | tr -d '"'; }
-          export VITE_API_URL=http://127.0.0.1:54321 VITE_API_KEY="$(setting PUBLISHABLE_KEY)" LOCAL_SECRET_KEY="$(setting SECRET_KEY)"
-          npm run test:e2e
+      # Builds the database from the migrations, then uses the admin page in a real browser.
+      - run: npm run validate -- database
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -72,9 +55,6 @@ jobs:
     name: Admin page
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: admin
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -83,17 +63,13 @@ jobs:
           cache: npm
           cache-dependency-path: admin/package-lock.json
       - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
+        working-directory: admin
+      - run: node scripts/validate.ts admin
 
   app:
     name: App
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: mobile
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -102,6 +78,5 @@ jobs:
           cache: npm
           cache-dependency-path: mobile/package-lock.json
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npx expo-doctor
+        working-directory: mobile
+      - run: node scripts/validate.ts app

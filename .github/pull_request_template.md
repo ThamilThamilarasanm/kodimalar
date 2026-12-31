@@ -4,6 +4,9 @@
 
 ## Checked
 
+- [ ] Reviewed with the `review-pr` skill
+- [ ] `npm run validate` passes
+
 <!-- Commands run and what was seen, with numbers. -->
 
 ## Not checked yet

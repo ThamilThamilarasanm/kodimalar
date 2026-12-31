@@ -12,7 +12,8 @@
   "scripts": {
     "check:api": "node --env-file=.env scripts/check-api.ts",
     "test:db": "vitest run",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "validate": "node scripts/validate.ts"
   },
   "type": "module"
 }

@@ -6,7 +6,8 @@ export default defineConfig({
   workers: 1, // the tests share one database
   timeout: 60_000,
   use: {
-    channel: 'chrome', // already installed on GitHub's machines
+    // Chrome is already installed on GitHub's machines. CHROME_PATH names another browser, for example in a cloud session.
+    ...(process.env.CHROME_PATH ? { launchOptions: { executablePath: process.env.CHROME_PATH } } : { channel: 'chrome' }),
     baseURL: 'http://127.0.0.1:4173',
     viewport: { width: 360, height: 740 },
     trace: 'retain-on-failure',
