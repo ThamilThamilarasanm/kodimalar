@@ -4,6 +4,8 @@
 
 An Android catalog app, a staff admin page and a PostgreSQL backend for a home-based women's clothing business in Tamil Nadu, India. Customers browse in English or Tamil and order through WhatsApp. The owner runs the shop from a spreadsheet and a phone.
 
+**[See the visual showcase →](https://thamilthamilarasanm.github.io/kodimalar/)**
+
 It is also a worked example of **how I build software with AI**: I set the direction, the constraints and the approval gates; Claude Code does much of the implementation; tests, CI and hands-on use decide what gets merged.
 
 ![Product cards in the app, in English and Tamil, and the order screen](docs/showcase/readme-app.webp)
@@ -12,7 +14,7 @@ It is also a worked example of **how I build software with AI**: I set the direc
 
 | Time | Look at | What it shows |
 |---|---|---|
-| 1 min | [Visual showcase](docs/index.html) (`docs/index.html`, ready for GitHub Pages) | The product: app and admin screens, step by step |
+| 1 min | [Visual showcase](https://thamilthamilarasanm.github.io/kodimalar/) | The product: app and admin screens, step by step |
 | 3 min | [How I work with AI](docs/AI_WORKFLOW.md) | The process, with links to the commits and pull requests that prove it |
 | 5 min | [Architecture and decisions](docs/ARCHITECTURE.md) | The system, its trade-offs and its security model |
 | Deeper | [Import functions](supabase/migrations/20261230060000_import_functions.sql) and [their tests](db-tests/import.test.ts) | The hardest part: safe, repeatable bulk changes |
