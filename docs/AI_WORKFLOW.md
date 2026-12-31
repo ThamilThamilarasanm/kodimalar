@@ -66,7 +66,7 @@ Later pull requests say what was **not** proven. For example, [PR 24](https://gi
 
 | Skill | What it does | When it runs |
 |---|---|---|
-| [`review-pr`](../.claude/skills/review-pr/SKILL.md) | Reviews a change against this project's own risks, such as an old file undoing a newer price | By the agent, before opening or merging a pull request |
+| [`review-pr`](../.claude/skills/review-pr/SKILL.md) | Reviews a change against this project's own risks, such as an old file undoing a newer price | By the agent, before opening or merging a pull request, and [on GitHub](../.github/workflows/review.yml) once a key is saved |
 | [`validate-app`](../.claude/skills/validate-app/SKILL.md) | Runs every check, looks at changed screens, and reports what could not be tested | By the agent at the same moments. CI runs [the same script](../scripts/validate.ts) on every pull request and merge |
 
 The script is a hard check: it passes or fails. The review is judgement, so it advises and a person decides.

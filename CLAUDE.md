@@ -19,7 +19,7 @@ Read first: `APP_PROMPT.md` (what), `docs/IMPLEMENTATION_PLAN.md` (how and in wh
 2. Run the `validate-app` skill. Everything must pass; report what could not run.
 3. After pushing, wait for CI on the latest commit. Never merge with a failed or unfinished check.
 
-The skills are in `.claude/skills/`. CI runs the same script as `validate-app` on every pull request and every merge to `main`.
+The skills are in `.claude/skills/`. CI runs the same script as `validate-app` on every pull request and every merge to `main`. `.github/workflows/review.yml` runs `review-pr` on GitHub when a Claude key is saved; read its comment before merging.
 
 ## Commands
 

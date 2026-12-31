@@ -75,6 +75,21 @@ npm run validate
 
 This includes the browser tests, which delete the products in the local database.
 
+## Automatic review on GitHub
+
+[`review.yml`](../.github/workflows/review.yml) asks Claude to review every pull request with the `review-pr` skill and to post one comment. It needs **one** of these keys. Until one is saved, the review is skipped and nothing fails.
+
+| Key | For | How to get it | Paid from |
+|---|---|---|---|
+| `CLAUDE_CODE_OAUTH_TOKEN` | Claude Pro or Max | Run `claude setup-token` on your computer | Your plan's usage |
+| `ANTHROPIC_API_KEY` | Claude Console | Create a key at [platform.claude.com](https://platform.claude.com) and set a spending limit | Each review |
+
+Save it in the repository under **Settings > Secrets and variables > Actions > New repository secret**. Never put it in a file or a message.
+
+- Every push to an open pull request starts a new review. Drafts are not reviewed.
+- Pull requests from forks are not reviewed, so strangers cannot use the key.
+- The review can read code and comment. It cannot change code or merge.
+
 ## Stop
 
 ```bash
